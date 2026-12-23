@@ -1,0 +1,16 @@
+[
+ {"id":"berkshire","name":"Berkshire Hathaway","group":"core","ciks":[1067983]},
+ {"id":"pabrai","name":"Pabrai (Dalal Street)","group":"core","ciks":[1549575]},
+ {"id":"altimeter","name":"Altimeter","group":"core","ciks":[1541617]},
+ {"id":"duquesne","name":"Duquesne Family Office","group":"core","ciks":[1536411]},
+ {"id":"atreides","name":"Atreides","group":"core","ciks":[1777813]},
+ {"id":"pershing","name":"Pershing Square","group":"core","ciks":[1336528,2026053]},
+ {"id":"coatue","name":"Coatue","group":"core","ciks":[1135730]},
+ {"id":"tiger","name":"Tiger Global","group":"core","ciks":[1167483]},
+ {"id":"viking","name":"Viking Global","group":"core","ciks":[1103804]},
+ {"id":"appaloosa","name":"Appaloosa","group":"core","ciks":[1656456]},
+ {"id":"tci","name":"TCI","group":"core","ciks":[1647251]},
+ {"id":"baupost","name":"Baupost","group":"core","ciks":[1061768]},
+ {"id":"bridgewater","name":"Bridgewater","group":"systematic","ciks":[1350694]},
+ {"id":"gotham","name":"Gotham","group":"systematic","ciks":[1510387]}
+]

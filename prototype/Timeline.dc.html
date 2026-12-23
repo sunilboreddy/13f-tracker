@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Three years by sector</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0b4fd6}a:hover{color:#083a9e}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #ffffff; color: #12161c; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.35; overflow: hidden">
+<div style="background: #12161c; color: #ffffff; font-size: 13px; padding: 10px 20px">Sample figures only. These are not real trades.</div>
+<div style="flex: 1; min-height: 0; padding: 20px 20px 0">
+<div style="font-weight: 600; color: #59626e">Q4 2023 to Q3 2026</div>
+<h1 style="margin: 4px 0 14px; font-size: 30px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em">How the money rotated</h1>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="6"><div style="padding: 9px 0 10px; border-bottom: 1px solid #e3e6ea">
+<div style="display: flex; justify-content: space-between; gap: 12px"><span style="font-weight: 600">{{ r.name }}</span><span style="font-size: 15px">{{ r.last }} latest</span></div>
+<div style="display: flex; gap: 4px; margin-top: 4px"><sc-for list="{{ r.cols }}" as="c" hint-placeholder-count="12"><div style="flex: 1"><div style="height: 32px; box-sizing: border-box; display: flex; align-items: flex-end; border-bottom: 1px solid #12161c"><div style="width: 100%; background: #0b4fd6; height: {{ c.up }}"></div></div><div style="height: 32px"><div style="background: #c2410c; height: {{ c.dn }}"></div></div></div></sc-for></div>
+</div></sc-for>
+<p style="margin: 10px 0 0; font-size: 13px; color: #59626e"><span style="color: #0b4fd6; font-weight: 600">Up is net buying</span>, <span style="color: #c2410c; font-weight: 600">down is net selling</span>. One column per quarter, same scale throughout.</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const FIRMS=['Berkshire Hathaway','Pabrai (Dalal Street)','Altimeter','Duquesne','Atreides','Pershing Square','Coatue','Tiger Global','Viking Global','Appaloosa','TCI','Baupost','Bridgewater','Gotham'];
+const SIZE=[9,1,3,2,2,4,7,5,6,3,7,2,4,3];
+const STOCKS=[['Sample chipmaker A','Technology',.3],['Sample chipmaker B','Technology',-.28],['Sample cloud company','Technology',.18],['Sample software company','Technology',-.2],['Sample bank','Financials',.2],['Sample payments company','Financials',-.1],['Sample drugmaker','Healthcare',.24],['Sample health insurer','Healthcare',-.3],['Sample oil producer','Energy',-.12],['Sample retailer','Consumer',.1],['Sample airline','Industrials',.06],['Sample railway','Industrials',-.16]];
+const SECTORS=['Technology','Financials','Healthcare','Energy','Consumer','Industrials'];
+const Q=['Q4 2023','Q1 2024','Q2 2024','Q3 2024','Q4 2024','Q1 2025','Q2 2025','Q3 2025','Q4 2025','Q1 2026','Q2 2026','Q3 2026'];
+const rnd=(a,b,c)=>{const x=Math.sin(a*127.1+b*311.7+c*74.7+3)*43758.5453;return x-Math.floor(x)};
+const flow=(f,s,q)=>rnd(f,s,q)<.55?0:Math.round((rnd(f+20,s,q)-.5+STOCKS[s][2]*Math.cos((q-11)/4))*SIZE[f]*130);
+const money=v=>{const a=Math.abs(v),t=a>=1000?'$'+(a/1000).toFixed(1)+'B':'$'+a+'M';return (v<0?'\u2212':'+')+t};
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const CORE=[0,1,2,3,4,5,6,7,8,9,10,11];
+const ALLS=STOCKS.map((_,i)=>i);
+const IN='#0b4fd6',OUT='#c2410c';
+class Component extends DCLogic {
+renderVals(){
+const r=SECTORS.map(n=>({n,t:Q.map((_,k)=>sum(ALLS.filter(s=>STOCKS[s][1]===n).flatMap(s=>CORE.map(f=>flow(f,s,k)))))})),m=Math.max(...r.flatMap(x=>x.t.map(Math.abs)));
+return {rows:r.map(x=>({name:x.n,last:money(x.t[11]),cols:x.t.map(v=>({up:Math.max(0,v)/m*30+'px',dn:Math.max(0,-v)/m*30+'px'}))}))};
+}
+}
+</script>
+</body>
+</html>

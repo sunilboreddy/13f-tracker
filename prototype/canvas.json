@@ -1,0 +1,43 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-23T07:01:27Z"
+ },
+ "title": "13F money flow tracker",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "A: Money flow (tap through)",
+   "is_interactive": true
+  },
+  "Firms.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "B: Firm by firm"
+  },
+  "Timeline.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "C: Three years by sector"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Firms.dc.html",
+  "Timeline.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}
