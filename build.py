@@ -58,7 +58,8 @@ def tidy(n):
 def main():
     rows,checks=load_rows(); firms=json.loads((ROOT/"firms.json").read_text()); core=[f["id"] for f in firms if f["group"]=="core"]
     ov=json.loads((ROOT/"overrides.json").read_text()); co=json.loads((ROOT/"data"/"companies.json").read_text())
-    Q=sorted({r["period"] for r in rows}); have={(r["firm"],r["period"]) for r in rows}; gaps=[(f["id"],q) for f in firms for q in Q if (f["id"],q) not in have]
+    Q=sorted({r["period"] for r in rows}); have={(r["firm"],r["period"]) for r in rows}; since={f["id"]:min((q for q in Q if (f["id"],q) in have),default="") for f in firms}
+    gaps=[(f["id"],q) for f in firms for q in Q if (f["id"],q) not in have and q>=since[f["id"]]]   # a firm may start later than the others
     if gaps: raise SystemExit(f"missing quarters: {gaps}")        # a gap would read as selling everything, then buying it back
     own={(f,c) for f,l in ov["own"].items() for c in l}
     pos,px,apart,stated={},{},{},{}                                # shares, prices, options etc., total value
@@ -82,12 +83,13 @@ def main():
         a=Q[Q.index(q)-1]; return any(a<d<=q for d in co[c].get("listed",[]))
     def stock(c):
         c=rename.get(c,(c,))[0]; x=co[c]; t=x.get("ticker"); s=ov["sectorByCusip"].get(c) or ov["sectorByTicker"].get(t) or sic_sector(x.get("sic"))
-        key=x["cik"] if x.get("cik") and s!=SECTORS[7] else c     # share classes of one company count as one stock; each fund stays separate
+        key=x["cik"] if x.get("cik") and s!=SECTORS[7] and c not in ov["separate"] else c     # share classes of one company count as one stock; each fund stays separate
         return key,ov["nameByCusip"].get(c) or ov["nameByTicker"].get(t) or tidy(x["name"]),s
-    flows,listed,est,odd,seen=[],[],[],[],{}
+    flows,listed,est,odd,weight=[],[],[],[],{}
     for a,q in zip(Q,Q[1:]):
         adj=[x for x in ov["adjustments"] if x["quarter"]==q]; mult={x["old"]:(x["new"],x["ratio"]) for x in adj if x["kind"]!="spinoff"}
         for f in(x["id"] for x in firms):
+            if a<since[f]: continue                                # nothing earlier to compare its first filing with
             cur={}
             for c,(s,_) in pos[f,q].items():                       # a few filers keep using an old CUSIP after the change
                 n=rename[c][0] if c in rename and rename[c][1]<=q else c; cur[n]=cur.get(n,0)+s
@@ -102,12 +104,12 @@ def main():
                 if got:
                     if cur.get(n,0)>got: got=min(cur[n],max(got,also))   # bought more of the parent before the hand-out
                     prev[n]=prev.get(n,0)+got
-            for c in set(cur)|set(prev):
+            for c in sorted(set(cur)|set(prev)):
                 d=cur.get(c,0)-prev.get(c,0)
                 if abs(d)<max(1,1e-6*prev.get(c,0)): continue
                 p=px.get((c,q),{}).get(f) or median(c,q,core) or median(c,q,[x["id"] for x in firms]); e=p is None
                 if e: p=ppx.get(c) or 0                            # sold out and nobody else holds it: last quarter's price
-                k,n,s=stock(c); seen[k]=(n,s); v=d*p
+                k,n,s=stock(c); v=d*p; w=weight.setdefault(k,{}); w[n,s]=w.get((n,s),0)+abs(v)
                 if c in cur and c not in prev and f in core and newly_listed(c,q): listed.append((q,f,k,v)); continue
                 flows.append((q,f,k,v))
                 if e: est.append((q,f,n,v))
@@ -116,14 +118,15 @@ def main():
                     for m in(1.5,2,3,4,5,6,8,10,15,20,25,50):
                         for g in(m,1/m):
                             if abs(r1/g-1)<.12 and abs(r2/g-1)<.02 and abs(v)>5e6: odd.append((q,f,n,round(r1,2),round(r2,3),round(v/1e6)))
+    seen={k:max(sorted(w),key=w.get) for k,w in weight.items()}   # a company is named after its most traded share class
     def total(L):
         d={}
         for q,f,k,v in L: d[q,f,k]=d.get((q,f,k),0)+v
         return d
     flows,listed=total(flows),total(listed); keys=sorted({k for _,_,k in [*flows,*listed]},key=lambda k:(seen[k][0],str(k))); ix={k:i for i,k in enumerate(keys)}
     out=dict(quarters=Q,sectors=SECTORS,firms=[dict(id=f["id"],name=f["name"],group=f["group"],
-        value=[round(sum(v for _,v in pos[f["id"],q].values())/1e6) for q in Q],
-        **{k:[round(apart[f["id"],q][k]/1e6) for q in Q] for k in("calls","puts","notes","warrants","own") if any(apart[f["id"],q][k] for q in Q)}) for f in firms],
+        value=[round(sum(v for _,v in pos.get((f["id"],q),{}).values())/1e6) for q in Q],**({"since":since[f["id"]]} if since[f["id"]]>Q[0] else {}),
+        **{k:[round(apart.get((f["id"],q),{}).get(k,0)/1e6) for q in Q] for k in("calls","puts","notes","warrants","own") if any(apart.get((f["id"],q),{}).get(k) for q in Q)}) for f in firms],
         stocks=[[seen[k][0],SECTORS.index(seen[k][1])] for k in keys],
         # flows and listed: quarter -> firm -> [stock number, $ millions, ...]
         **{n:{q:{f["id"]:[y for (a,b,k),v in sorted(L.items(),key=lambda t:-abs(t[1])) if a==q and b==f["id"] and abs(v)>=5e4 for y in(ix[k],round(v/1e6,1))] for f in firms} for q in Q[1:]} for n,L in(("flows",flows),("listed",listed))})

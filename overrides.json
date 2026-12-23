@@ -1363,6 +1363,15 @@
   "09247X101": "BlackRock",
   "00091G104": "ACV Auctions",
   "45720L107": "Inhibrx",
-  "58463J304": "Medical Properties Trust"
- }
+  "58463J304": "Medical Properties Trust",
+  "302520101": "FNB",
+  "918204108": "VF Corp",
+  "913903100": "Universal Health Services",
+  "913456109": "Universal Corp"
+ },
+ "separate": [
+  "302520101",
+  "913903100",
+  "381430529"
+ ]
 }

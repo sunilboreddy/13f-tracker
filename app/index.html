@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13F money flow</title>
+<meta name="claude:search" content="Shows where large investment firms are moving money, from their quarterly SEC 13F filings. Step through quarters, switch between stocks and sectors, open any stock, sector or firm, and see three years of buying and selling by sector. White page with blue bars for buying and orange bars for selling. A hedge fund holdings or superinvestor tracker.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1318);--ink:light-dark(#12161c,#eef1f5);--mute:light-dark(#59626e,#a3adb9);--rule:light-dark(#e3e6ea,#2a313a);--hit:light-dark(#e8ebef,#232a33);--in:light-dark(#0b4fd6,#7ba6ff);--out:light-dark(#c2410c,#ff9560);--in2:light-dark(#072a72,#d3e1ff);--out2:light-dark(#5f1e04,#ffd9c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.35 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip}
+main{max-width:920px;margin:auto;padding:12px 20px 100px}
+button,input{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid var(--in);outline-offset:2px}
+h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}h1:focus-visible{outline:0}
+h2{margin:24px 0 2px;font-size:18px}
+p{margin:12px 0 0;max-width:68ch}
+.small{font-size:13px;color:var(--mute)}.mute{color:var(--mute)}
+.lead{font-size:18px;margin:6px 0 18px}
+.bar{display:flex;align-items:center;justify-content:space-between;margin:0 -10px 8px}
+.bar button{width:44px;height:44px;display:grid;place-items:center}
+.bar button:disabled{opacity:.25;cursor:default}
+.bar span{font-weight:600;min-width:84px;text-align:center}
+.bar div{display:flex;align-items:center}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+.seg{display:flex;margin-top:18px;border:1px solid var(--ink)}
+.seg a{flex:1;min-height:44px;display:grid;place-items:center;font-weight:600;color:inherit;text-decoration:none}
+.seg a[aria-current]{background:var(--ink);color:var(--bg)}
+.two{display:grid;column-gap:40px}
+@media(min-width:720px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}h1{font-size:38px}}
+.row{display:block;min-height:54px;padding:8px 0;border-bottom:1px solid var(--rule);color:inherit;text-decoration:none}
+.row b,.row .amt{font-weight:600}
+.row>span{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.amt{white-space:nowrap}
+.row i{flex:0 0 46%;margin-top:2px}.row i u{display:block;height:8px;background:currentColor}
+.row small{font-size:13px;color:var(--mute);text-align:right}
+.in{color:var(--in)}.out{color:var(--out)}
+.back{display:inline-grid;align-items:center;min-height:44px;color:var(--in);font-weight:600;text-decoration:none}
+.cols{display:flex;gap:4px}
+.cols>*{flex:1;display:flex;flex-direction:column;align-items:stretch}
+.cols .up{display:flex;align-items:flex-end;border-bottom:1px solid var(--ink)}
+.cols u{display:block;width:100%}
+.cols .up u{background:var(--in)}.cols .dn u{background:var(--out)}
+.cols .up u.cap{background:var(--in2)}.cols .dn u.cap{background:var(--out2)}
+.cols [aria-pressed=true]{background:var(--hit)}
+.big .up,.big .dn{height:70px}.sm .up,.sm .dn{height:32px}
+.ends{display:flex;justify-content:space-between;margin-top:6px}
+.sector{display:block;padding:10px 0 12px;border-bottom:1px solid var(--rule);color:inherit;text-decoration:none}
+.sector>span{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}
+label{display:block;margin:22px 0 6px;font-weight:600}
+input{width:100%;min-height:48px;padding:0 12px;border:1px solid var(--ink);border-radius:0;background:var(--bg);font-size:16px}
+.go{display:grid;place-items:center;width:100%;min-height:48px;margin-top:22px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.go:disabled{opacity:.5}
+.req{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;border-bottom:1px solid var(--rule)}
+.req button{min-height:44px;color:var(--in);font-weight:600}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--ink);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav div{display:flex;max-width:920px;margin:auto}
+nav a{flex:1;min-height:58px;display:grid;place-items:center;color:var(--mute);text-decoration:none}
+nav a[aria-current]{color:var(--ink);font-weight:700;box-shadow:inset 0 3px var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<div class="bar" id="quarters" hidden>
+<div><button type="button" id="prev" aria-label="Previous quarter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span id="quarter" aria-live="polite"></span><button type="button" id="next" aria-label="Next quarter"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<button type="button" id="open-find" aria-label="Find a stock"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></button>
+</div>
+<section id="view"><p id="loading">Loading the filings…</p></section>
+<section id="find" hidden>
+<a class="back" href="#flow">Back</a>
+<h1 tabindex="-1">Find a stock</h1>
+<label for="stock-name">Company name</label>
+<input id="stock-name" type="search" autocomplete="off">
+<div id="found"></div>
+</section>
+<section id="add" hidden>
+<a class="back" href="#firms">Back</a>
+<h1 tabindex="-1">Add a firm</h1>
+<form id="add-form">
+<label for="firm-name">Firm name</label>
+<input id="firm-name" type="text" maxlength="120" autocomplete="off">
+<p class="mute">Your request is saved here. The firm appears once its filings have been added in the next data update.</p>
+<button class="go" id="add-go" disabled>Save request</button>
+</form>
+<p id="add-note" role="status"></p>
+<div id="requests"></div>
+</section>
+</main>
+<nav aria-label="Sections"><div><a href="#flow">Money flow</a><a href="#firms">Firms</a><a href="#years">Three years</a></div></nav>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const plain=v=>{const a=Math.abs(v);return a>=999.5?'$'+(a/1000).toFixed(1)+'B':a<1?'<$1M':'$'+Math.round(a)+'M'};
+const money=v=>Math.abs(v)<.05?'$0':(v<0?'\u2212':'+')+plain(v);
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const qn=q=>'Q'+Math.ceil(+q.slice(5,7)/3)+' '+q.slice(0,4);
+let D,Q,F,N,CORE,q=0,reqs=[],scrolls={},last='';
+
+// ---- figures
+const flow=(f,s,k)=>F[k][f].get(s)||0;
+const net=a=>{const z=a.filter(r=>Math.abs(r.v)>=.05).sort((x,y)=>y.v-x.v);return [z.filter(r=>r.v>0),z.filter(r=>r.v<0).reverse()]};
+const who=(t,v)=>{const hit=t.map((x,i)=>[x,i]).filter(([x])=>v>0?x>0:x<0),w=v>0?'bought':'sold';return hit.length===1?'Only '+D.firms[CORE[hit[0][1]]].name+' '+w:hit.length+' of '+CORE.length+' '+w};
+function tally(k){
+ const by=new Map(),bs=D.sectors.map(()=>CORE.map(()=>0));
+ CORE.forEach((f,c)=>F[k][f].forEach((v,s)=>{if(!by.has(s))by.set(s,CORE.map(()=>0));by.get(s)[c]+=v;bs[D.stocks[s][1]][c]+=v}));
+ return {stocks:[...by].map(([s,t])=>{const v=sum(t);return {name:D.stocks[s][0],v,note:who(t,v),to:'stock-'+D.stocks[s][2]}}),
+  sectors:bs.map((t,i)=>{const v=sum(t);return {name:D.sectors[i],v,note:who(t,v),to:'sector-'+slug(D.sectors[i])}})};
+}
+const fresh=(k,pick)=>{const m=new Map();CORE.forEach(f=>N[k][f].forEach((v,s)=>{const x=pick(f,s);if(x!==null)m.set(x,(m.get(x)||0)+v)}));return [...m].sort((a,b)=>b[1]-a[1])};
+
+// ---- pieces of a screen
+const list=(a,top,tone)=>a.map(r=>`<a class="row" href="#${esc(r.to)}"><span><b>${esc(r.name)}</b><span class="amt ${tone??(r.v>0?'in':'out')}">${money(r.v)}</span></span><span><i class="${tone??(r.v>0?'in':'out')}"><u style="width:${Math.max(1.5,Math.abs(r.v)/top*100)}%"></u></i><small>${esc(r.note)}</small></span></a>`).join('');
+const pair=(a,h1,h2,n,e1,e2)=>{const [x,y]=net(a),t=Math.max(1,...a.map(r=>Math.abs(r.v)));
+ return `<div class="two"><div><h2>${h1}</h2>${list(x.slice(0,n),t)||`<p class="mute">${e1}</p>`}</div><div><h2>${h2}</h2>${list(y.slice(0,n),t)||`<p class="mute">${e2}</p>`}</div></div>`};
+const listed=a=>a.length?`<h2>Newly listed, not counted</h2><p class="small" style="margin:0">First US listing this quarter. Filings don't say how much was bought now and how much was already held privately.</p>${a.map(r=>`<a class="row" href="#${esc(r.to)}"><span><b>${esc(r.name)}</b><span class="amt mute">${plain(r.v)}</span></span></a>`).join('')}`:'';
+const columns=(t,h,m,cap)=>t.map((v,k)=>{const z=Math.min(1,Math.abs(v)/m)*(h-4),c=cap&&Math.abs(v)>m?' class="cap"':'';return [`<span class="up"><u${v>0?c:''} style="height:${v>0?z:0}px"></u></span><span class="dn"><u${v<0?c:''} style="height:${v<0?z:0}px"></u></span>`,v,k]});
+
+// ---- screens
+const SCREENS={
+ flow(sectors){
+  const t=tally(q),[a,b]=net(t.sectors.filter(r=>r.name!=='Not assigned'));
+  const head=a[0]?a[0].name+' drew the most money'+(b[0]?', '+b[0].name.toLowerCase()+' lost the most':''):'No sector gained money'+(b[0]?', '+b[0].name.toLowerCase()+' lost the most':'');
+  return `<h1 tabindex="-1">${esc(head)}</h1><div class="seg"><a href="#flow"${sectors?'':' aria-current="true"'}>Stocks</a><a href="#sectors"${sectors?' aria-current="true"':''}>Sectors</a></div>`+
+   pair(sectors?t.sectors:t.stocks,'Money moving in','Money moving out',10,'Nothing gained money this quarter.','Nothing lost money this quarter.')+
+   listed(fresh(q,(f,s)=>s).map(([s,v])=>({name:D.stocks[s][0],v,to:'stock-'+D.stocks[s][2]})))+
+   `<p class="small">Covers the ${CORE.length} stock-picking firms. Amounts are the change in shares held, multiplied by the quarter-end price and adjusted for stock splits. Options are left out. Shares lost in a takeover count as sold. Sectors are our own grouping.</p>`+
+   `<p class="small">Source: SEC 13F filings, latest filed ${new Date(D.updated+'T12:00').toLocaleDateString('en-US',{day:'numeric',month:'long',year:'numeric'})}. Firms file up to 45 days after a quarter ends.</p>`;
+ },
+ firms(){
+  const r=D.firms.map((f,i)=>({name:f.name,v:D.net[q][i],note:f.since&&Q[q]<=f.since?'No earlier filing to compare':D.count[q][i].toLocaleString('en-US')+' positions changed',to:'firm-'+f.id,core:f.core}));
+  const c=r.filter(x=>x.core),s=r.filter(x=>!x.core),flat=c.filter(x=>Math.abs(x.v)<.05);
+  return `<h1 tabindex="-1">Firms</h1>`+pair(c,'Net buyers','Net sellers',99,'No firm was a net buyer.','No firm was a net seller.')+
+   (flat.length?`<h2>No net change</h2>${list(flat,1,'mute')}`:'')+
+   (s.length?`<h2>Systematic funds</h2><p class="small" style="margin:0">Kept out of the totals because they trade many small positions.</p>${list(s,Math.max(1,...s.map(x=>Math.abs(x.v))),'mute')}`:'')+
+   `<a class="go" href="#add">Add a firm</a>`;
+ },
+ years(){
+  const T=D.sectors.map((n,s)=>Q.map((_,k)=>sum(CORE.map(f=>{let t=0;F[k][f].forEach((v,i)=>{if(D.stocks[i][1]===s)t+=v});return t}))));
+  const cap=1e4,all=T.flatMap((t,s)=>t.map((v,k)=>({v,s,k}))),big=all.reduce((a,b)=>Math.abs(b.v)>Math.abs(a.v)?b:a),m=Math.min(cap,Math.max(...all.map(x=>Math.abs(x.v))));
+  return `<h1 tabindex="-1">How the money rotated</h1><p class="small"><span class="in">Up is net buying</span>, <span class="out">down is net selling</span>. One column per quarter, ${qn(Q[0])} to ${qn(Q.at(-1))}.</p><div class="two">`+
+   T.map((t,s)=>t.some(v=>Math.abs(v)>=.05)?`<a class="sector" href="#sector-${slug(D.sectors[s])}"><span><b>${esc(D.sectors[s])}</b><span>${money(t.at(-1))} latest</span></span><div class="cols sm" aria-hidden="true">${columns(t,32,m,true).map(c=>`<span>${c[0]}</span>`).join('')}</div></a>`:'').join('')+
+   `</div>`+(Math.abs(big.v)>cap?`<p class="small">All sectors use the same scale, which stops at $10B. Darker or paler bars go past it. The largest is ${esc(D.sectors[big.s])}, ${money(big.v)} in ${qn(Q[big.k])}.</p>`:'');
+ },
+ detail(kind,i){
+  const firm=kind==='firm',hit=s=>kind==='sector'?D.stocks[s][1]===i:s===i;
+  const one=(f,k)=>{if(kind==='stock')return flow(f,i,k);let t=0;F[k][f].forEach((v,s)=>{if(hit(s))t+=v});return t};
+  const t=Q.map((_,k)=>firm?D.net[k][i]:sum(CORE.map(f=>one(f,k)))),m=Math.max(1,...t.map(Math.abs));
+  const items=firm?[...F[q][i]].map(([s,v])=>({name:D.stocks[s][0],v,note:D.sectors[D.stocks[s][1]],to:'stock-'+D.stocks[s][2]})):CORE.map(f=>({name:D.firms[f].name,v:one(f,q),note:'',to:'firm-'+D.firms[f].id}));
+  const name=firm?D.firms[i].name:kind==='sector'?D.sectors[i]:D.stocks[i][0];
+  let more='',apart='',stocks='';
+  if(firm){const [a,b]=net(items),n=D.count[q][i]-Math.min(12,a.length)-Math.min(12,b.length),[c,p,own]=D.rest[q][i];
+   if(n>0)more=`<p class="small">${n.toLocaleString('en-US')} smaller changes are not listed.</p>`;
+   if(c||p)apart+=`Options held at quarter end, not counted here: ${[c?plain(c)+' in calls':'',p?plain(p)+' in puts':''].filter(Boolean).join(', ')}. `;
+   if(own)apart+=`Its stake in its own companies, ${plain(own)}, is not counted either.`}
+  if(kind==='sector')stocks=pair(tally(q).stocks.filter(r=>D.stocks[SLUG.get(r.to.slice(6))][1]===i),'Stocks bought most','Stocks sold most',8,'None this quarter.','None this quarter.');
+  const nl=firm&&!D.firms[i].core?[]:fresh(q,(f,s)=>firm?(f===i?s:null):hit(s)?f:null).map(([k,v])=>firm?{name:D.stocks[k][0],v,to:'stock-'+D.stocks[k][2]}:{name:D.firms[k].name,v,to:'firm-'+D.firms[k].id});
+  return `<a class="back" href="#${firm?'firms':kind==='sector'?'sectors':'flow'}" data-back>Back</a><h1 tabindex="-1">${esc(name)}</h1><p class="lead">${Math.abs(t[q])<.05?'No net change':money(t[q])+' net'} in ${qn(Q[q])}</p>`+
+   `<div class="cols big">${columns(t,70,m).map(([h,v,k])=>`<button type="button" data-q="${k}" aria-pressed="${k===q}" aria-label="${qn(Q[k])}: ${money(v)}">${h}</button>`).join('')}</div><div class="ends small"><span>${qn(Q[0])}</span><span>Tap a column</span><span>${qn(Q.at(-1))}</span></div>`+
+   stocks+pair(items,firm?'Bought':'Firms buying',firm?'Sold':'Firms selling',firm?12:99,'No buying this quarter.','No selling this quarter.')+more+listed(nl)+(apart?`<p class="small">${apart}</p>`:'');
+ }
+};
+let SLUG;
+function draw(focus){
+ if(!D)return;
+ const h=decodeURIComponent(location.hash.slice(1))||'flow',cut=h.indexOf('-'),kind=h.slice(0,cut),key=h.slice(cut+1);
+ let html,tab='flow',view='view';
+ const at=kind==='stock'?SLUG.get(key)??-1:kind==='firm'?D.firms.findIndex(f=>f.id===key):kind==='sector'?D.sectors.findIndex(s=>slug(s)===key):-1;
+ if(h==='find'){view='find';found()}
+ else if(h==='add'){view='add';tab='firms'}
+ else if(at>=0){html=SCREENS.detail(kind,at);tab=kind==='firm'?'firms':last==='years'&&kind==='sector'?'years':document.querySelector('nav [aria-current]')?.hash.slice(1)||'flow'}
+ else if(h==='firms'||h==='years'){html=SCREENS[h]();tab=h}
+ else html=SCREENS.flow(h==='sectors');
+ for(const v of['view','find','add'])$(v).hidden=v!==view;
+ if(html)$('view').innerHTML=html;
+ $('quarters').hidden=view!=='view'||h==='years';
+ $('quarter').textContent=qn(Q[q]);$('prev').disabled=q===0;$('next').disabled=q===Q.length-1;
+ document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+tab?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(focus){scrollTo(0,scrolls[h]||0);(view==='view'?$('view'):$(view)).querySelector('h1')?.focus({preventScroll:true});if(h==='find')$('stock-name').focus()}
+ last=h;
+}
+function found(){
+ const w=$('stock-name').value.trim().toLowerCase();
+ const hits=w.length<2?[]:D.stocks.filter(s=>s[0].toLowerCase().includes(w)).sort((a,b)=>b[0].toLowerCase().startsWith(w)-a[0].toLowerCase().startsWith(w)||a[0].localeCompare(b[0])).slice(0,30);
+ $('found').innerHTML=hits.map(s=>`<a class="row" href="#stock-${esc(s[2])}"><span><b>${esc(s[0])}</b><small>${esc(D.sectors[s[1]])}</small></span></a>`).join('')||(w.length<2?'':'<p class="mute">None of these firms traded a stock with that name in the last three years.</p>');
+}
+const go=k=>{q=Math.max(0,Math.min(Q.length-1,k));draw()};
+$('prev').onclick=()=>go(q-1);$('next').onclick=()=>go(q+1);
+$('open-find').onclick=()=>{location.hash='find'};
+$('stock-name').oninput=found;
+let depth=0;
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]'),c=e.target.closest('[data-q]');
+ if(c){const k=+c.dataset.q;go(k);document.querySelector(`[data-q="${k}"]`)?.focus({preventScroll:true})}
+ if(a){if(a.matches('.back')&&depth>0){e.preventDefault();depth-=2;history.back();return}
+  scrolls[last]=scrollY;if(a.closest('nav'))delete scrolls[a.hash.slice(1)];else if(!a.matches('.back')&&!a.closest('.seg'))delete scrolls[a.hash.slice(1)]}
+});
+addEventListener('hashchange',()=>{depth++;draw(true)});
+
+// ---- requests to add a firm, kept in the page's own database
+let db=null;
+const STATE={waiting:'Waiting for update',added:'Added',problem:'Needs a decision'};
+function showReqs(){
+ $('requests').innerHTML=reqs.length?'<h2>Requested</h2>'+reqs.map(r=>`<div class="req"><span><b>${esc(r.name)}</b><br><small class="small">${esc(r.note||STATE[r.status]||STATE.waiting)}</small></span>${r.status==='waiting'?`<button type="button" data-drop="${esc(r.id)}" aria-label="Remove ${esc(r.name)}">Remove</button>`:''}</div>`).join(''):'';
+}
+const ready=()=>{$('add-go').disabled=!db||!$('firm-name').value.trim()};
+$('firm-name').oninput=ready;
+$('add-form').onsubmit=async e=>{
+ e.preventDefault();const name=$('firm-name').value.trim();if(!db||!name)return;
+ if([...reqs.filter(r=>r.status==='waiting'),...D.firms].some(r=>r.name.toLowerCase()===name.toLowerCase())){$('add-note').textContent=name+' is already on the list.';return}
+ $('add-go').disabled=true;
+ try{await db.doc('requests/'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)).set({name,status:'waiting',at:new Date().toISOString()});$('firm-name').value='';$('add-note').textContent=name+' is saved.'}
+ catch{$('add-note').textContent='That did not save. Check your connection and try again.'}
+ ready();
+};
+$('requests').onclick=async e=>{const b=e.target.closest('[data-drop]');if(!b)return;b.disabled=true;try{await db.doc('requests/'+b.dataset.drop).delete()}catch{b.disabled=false;$('add-note').textContent='That was not removed. Try again.'}};
+(async()=>{
+ try{db=await window.claude?.use('db')??null}catch{}
+ ready();
+ if(!db){$('add-note').textContent='Requests can only be saved when this page is open in Claude and you are signed in.';return}
+ db.collection('requests').onSnapshot(s=>{reqs=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>String(b.at).localeCompare(String(a.at)));showReqs()},()=>{$('add-note').textContent='Saved requests could not be loaded.'});
+})();
+
+// ---- start
+async function start(kept){
+ try{
+  const r=await fetch('data.json');if(!r.ok)throw 0;D=await r.json();
+ }catch{$('view').innerHTML='<h1>The figures did not load</h1><p>Check your connection, then try again.</p><button class="go" type="button" id="again">Try again</button>';$('again').onclick=()=>location.reload();return}
+ Q=D.quarters;q=Q.includes(kept?.q)?Q.indexOf(kept.q):Q.length-1;
+ const read=t=>t.map(k=>k.map(l=>{const m=new Map();for(let i=0;i<l.length;i+=2)m.set(l[i],l[i+1]);return m}));
+ F=read(D.flow);N=read(D.new);CORE=D.firms.map((f,i)=>f.core?i:-1).filter(i=>i>=0);SLUG=new Map(D.stocks.map((s,i)=>[s[2],i]));
+ if(kept?.draft)$('firm-name').value=kept.draft;
+ ready();draw();
+}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({q:Q?.[q],draft:$('firm-name').value}));
+if(hot?.ready)hot.ready(start);else start(hot?.data);
+}
+</script>
+</body>
+</html>

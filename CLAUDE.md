@@ -3,19 +3,20 @@
 Read README.md first.
 
 ## Status
-- Real figures to Q3 2026 are in `data/flows.json` and in the prototype. `README.md` has the commands and method.
-- Not built yet: the real page, scheduled updates, "Add a firm" (the screen is labelled as a preview).
-- Prototype (Design canvas): https://claude.ai/artifact/S7iUbcTEr8g6wXH4yBzABj
-  Update this one, never create a second. Its files are those in `prototype/`; run `screens.py`, then publish them.
+- Live page: https://claude.ai/artifact/2YLUHk6gdyzYZhBgbf5ffr (private to the owner). Update this one, never create a second.
+- Real figures to Q3 2026. `README.md` has the commands, the method, and how to update the page and add firms.
+- "Add a firm" saves requests; nothing processes them automatically yet.
+- Not set up yet: scheduled updates.
+- The prototype (https://claude.ai/artifact/S7iUbcTEr8g6wXH4yBzABj) is finished with; it does not need updating.
 
 ## Agreed with the owner
 - 14 firms, 13 quarters (Q3 2023 to Q3 2026), giving 12 quarter-on-quarter changes.
 - Easy to read on a phone. A web page, no App Store app.
 - It is a long-lived, live page: new quarters and new firms must be easy to add.
 
+- Layout: money flow as home, opening on stocks with a switch to sectors; firms second; three years by sector third.
+
 ## Proposed, not yet confirmed by the owner
-- Screen A (money flow) as home, screen C (three years by sector) as a third tab.
-- Home opens on stocks rather than sectors.
 - Scheduled update after each deadline (mid-February, May, August, November).
 
 ## Data rules

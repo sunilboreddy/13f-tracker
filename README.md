@@ -14,7 +14,7 @@ A phone-friendly page showing where money moves in and out across 14 investment 
 Set `SEC_CONTACT` in the cloud environment's settings to a short name and a contact email. The SEC refuses filing downloads without one. Then run `python3 fetch.py`. It downloads the filings; the rest is:
 
 ```
-python3 fetch.py && python3 companies.py && python3 build.py && python3 screens.py
+python3 fetch.py && python3 companies.py && python3 build.py && python3 page.py
 ```
 
 After a new quarter, read the "possible missed splits" line that `build.py` prints, and add any real split to `overrides.json`.
@@ -38,3 +38,13 @@ After a new quarter, read the "possible missed splits" line that `build.py` prin
 ## Limits
 - Shares lost in a takeover count as sold. 13F filings leave out short positions, most foreign shares, bonds and cash.
 - Stock-for-stock mergers and spin-offs are only adjusted where listed in `overrides.json`.
+
+## Updating the live page
+Run the commands above, commit, then publish `app/data.json` to the live page linked in `CLAUDE.md` (and `app/index.html` only if it changed).
+The page works out its quarters and firm counts from the data file, so new quarters and firms need no change to the page.
+
+## Adding a firm
+Requests made on the page are stored in its database, collection `requests`, as `{name, status, at}`.
+For each one with status `waiting`: find the firm's CIK on SEC EDGAR, add it to `firms.json` (`core` for stock pickers, `systematic` for
+model-driven funds), and update the page. Then set status `added`. If the firm is unclear or files no 13F, set status `problem` and a short `note`,
+which the page shows. A firm with less than three years of filings starts from its second filing.
