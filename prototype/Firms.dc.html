@@ -15,9 +15,8 @@ a{color:#0b4fd6}a:hover{color:#083a9e}
 </style>
 </helmet>
 <div style="width: 390px; height: 844px; box-sizing: border-box; display: flex; flex-direction: column; background: #ffffff; color: #12161c; font-family: 'Schibsted Grotesk', system-ui, sans-serif; font-size: 16px; line-height: 1.35; overflow: hidden">
-<div style="background: #12161c; color: #ffffff; font-size: 13px; padding: 10px 20px">Sample figures only. These are not real trades.</div>
 <div style="flex: 1; min-height: 0; padding: 20px 20px 0">
-<div style="font-weight: 600; color: #59626e">Q3 2026</div>
+<div style="font-weight: 600; color: #59626e">{{ quarter }}</div>
 <h1 style="margin: 4px 0 12px; font-size: 30px; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em">Who bought, who sold</h1>
 <div style="display: flex; justify-content: space-between; font-size: 13px; font-weight: 600"><span style="color: #c2410c">Sold</span><span style="color: #0b4fd6">Bought</span></div>
 <sc-for list="{{ rows }}" as="r" hint-placeholder-count="12"><div style="padding: 7px 0; border-bottom: 1px solid #e3e6ea">
@@ -28,22 +27,17 @@ a{color:#0b4fd6}a:hover{color:#083a9e}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
-const FIRMS=['Berkshire Hathaway','Pabrai (Dalal Street)','Altimeter','Duquesne','Atreides','Pershing Square','Coatue','Tiger Global','Viking Global','Appaloosa','TCI','Baupost','Bridgewater','Gotham'];
-const SIZE=[9,1,3,2,2,4,7,5,6,3,7,2,4,3];
-const STOCKS=[['Sample chipmaker A','Technology',.3],['Sample chipmaker B','Technology',-.28],['Sample cloud company','Technology',.18],['Sample software company','Technology',-.2],['Sample bank','Financials',.2],['Sample payments company','Financials',-.1],['Sample drugmaker','Healthcare',.24],['Sample health insurer','Healthcare',-.3],['Sample oil producer','Energy',-.12],['Sample retailer','Consumer',.1],['Sample airline','Industrials',.06],['Sample railway','Industrials',-.16]];
-const SECTORS=['Technology','Financials','Healthcare','Energy','Consumer','Industrials'];
-const Q=['Q4 2023','Q1 2024','Q2 2024','Q3 2024','Q4 2024','Q1 2025','Q2 2025','Q3 2025','Q4 2025','Q1 2026','Q2 2026','Q3 2026'];
-const rnd=(a,b,c)=>{const x=Math.sin(a*127.1+b*311.7+c*74.7+3)*43758.5453;return x-Math.floor(x)};
-const flow=(f,s,q)=>rnd(f,s,q)<.55?0:Math.round((rnd(f+20,s,q)-.5+STOCKS[s][2]*Math.cos((q-11)/4))*SIZE[f]*130);
-const money=v=>{const a=Math.abs(v),t=a>=1000?'$'+(a/1000).toFixed(1)+'B':'$'+a+'M';return (v<0?'\u2212':'+')+t};
+/*data*/
+const FIRMS=["Berkshire Hathaway","Pabrai (Dalal Street)","Altimeter","Duquesne","Atreides","Pershing Square","Coatue","Tiger Global","Viking Global","Appaloosa","TCI","Baupost"];
+const TRADES=[[1674,3052],[73,58],[1269,1338],[1011,1582],[2259,1730],[2125,2174],[11223,3281],[1175,4829],[10403,12296],[1416,1034],[335,156],[439,708]];
+const QUARTER="Q3 2026";
+/*end data*/
+const money=v=>{const a=Math.abs(v),t=a>=999.5?'$'+(a/1000).toFixed(1)+'B':a<1?'<$1M':'$'+Math.round(a)+'M';return (v<0?'\u2212':'+')+t};
 const sum=a=>a.reduce((x,y)=>x+y,0);
-const CORE=[0,1,2,3,4,5,6,7,8,9,10,11];
-const ALLS=STOCKS.map((_,i)=>i);
-const IN='#0b4fd6',OUT='#c2410c';
 class Component extends DCLogic {
 renderVals(){
-const r=CORE.map(f=>{const v=ALLS.map(s=>flow(f,s,11));return {name:FIRMS[f],b:sum(v.filter(x=>x>0)),s:-sum(v.filter(x=>x<0))}}),m=Math.max(...r.flatMap(x=>[x.b,x.s]));
-return {rows:r.sort((x,y)=>(y.b-y.s)-(x.b-x.s)).map(x=>({name:x.name,net:money(x.b-x.s)+' net',inn:x.b/m*100+'%',out:x.s/m*100+'%'}))};
+const r=FIRMS.map((name,f)=>({name,b:TRADES[f][0],s:TRADES[f][1]})),m=Math.max(...r.flatMap(x=>[x.b,x.s]));
+return {quarter:QUARTER,rows:r.sort((x,y)=>(y.b-y.s)-(x.b-x.s)).map(x=>({name:x.name,net:money(x.b-x.s)+' net',inn:x.b/m*100+'%',out:x.s/m*100+'%'}))};
 }
 }
 </script>

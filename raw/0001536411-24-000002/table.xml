@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<informationTable xsi:schemaLocation="http://www.sec.gov/edgar/document/thirteenf/informationtable eis_13FDocument.xsd" xmlns="http://www.sec.gov/edgar/document/thirteenf/informationtable" xmlns:n1="http://www.sec.gov/edgar/document/thirteenf/informationtable" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+<infoTable><nameOfIssuer>Abcellera Biologics Inc</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>00288U106</cusip>
+<value>3767</value>
+<shrsOrPrnAmt><sshPrnamt>659750</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>659750</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Adobe Inc</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>00724F101</cusip>
+<value>10220</value>
+<shrsOrPrnAmt><sshPrnamt>17130</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>17130</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Arista Networks Inc</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>040413106</cusip>
+<value>55153</value>
+<shrsOrPrnAmt><sshPrnamt>234185</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>234185</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Barrick Gold Corp</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>067901108</cusip>
+<value>31808</value>
+<shrsOrPrnAmt><sshPrnamt>1758300</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>1758300</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Booz Allen Hamilton Hldg Cor</nameOfIssuer>
+<titleOfClass>CL A</titleOfClass>
+<cusip>099502106</cusip>
+<value>30161</value>
+<shrsOrPrnAmt><sshPrnamt>235800</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>235800</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Cameco Corp</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>13321L108</cusip>
+<value>57436</value>
+<shrsOrPrnAmt><sshPrnamt>1332625</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>1332625</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Canadian Pacific Kansas City</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>13646K108</cusip>
+<value>3756</value>
+<shrsOrPrnAmt><sshPrnamt>47505</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>47505</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Chevron Corp New</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>166764100</cusip>
+<value>57366</value>
+<shrsOrPrnAmt><sshPrnamt>384595</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>384595</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Constellation Energy Corp</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>21037T109</cusip>
+<value>4518</value>
+<shrsOrPrnAmt><sshPrnamt>38656</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>38656</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Coupang Inc</nameOfIssuer>
+<titleOfClass>CL A</titleOfClass>
+<cusip>22266T109</cusip>
+<value>370993</value>
+<shrsOrPrnAmt><sshPrnamt>22914940</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>22914940</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Draftkings Inc New</nameOfIssuer>
+<titleOfClass>COM CL A</titleOfClass>
+<cusip>26142V105</cusip>
+<value>14941</value>
+<shrsOrPrnAmt><sshPrnamt>423850</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>423850</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Eli Lilly &amp; Co</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>532457108</cusip>
+<value>234654</value>
+<shrsOrPrnAmt><sshPrnamt>402550</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>402550</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Flex Ltd</nameOfIssuer>
+<titleOfClass>ORD</titleOfClass>
+<cusip>Y2573F102</cusip>
+<value>34554</value>
+<shrsOrPrnAmt><sshPrnamt>1134400</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>1134400</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Freeport-Mcmoran Inc</nameOfIssuer>
+<titleOfClass>CL B</titleOfClass>
+<cusip>35671D857</cusip>
+<value>20073</value>
+<shrsOrPrnAmt><sshPrnamt>471535</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>471535</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>General Electric Co</nameOfIssuer>
+<titleOfClass>COM NEW</titleOfClass>
+<cusip>369604301</cusip>
+<value>93948</value>
+<shrsOrPrnAmt><sshPrnamt>736095</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>736095</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Ihs Holding Limited</nameOfIssuer>
+<titleOfClass>ORD SHS</titleOfClass>
+<cusip>G4701H109</cusip>
+<value>3543</value>
+<shrsOrPrnAmt><sshPrnamt>770310</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>770310</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Joby Aviation Inc</nameOfIssuer>
+<titleOfClass>COMMON STOCK</titleOfClass>
+<cusip>G65163100</cusip>
+<value>150</value>
+<shrsOrPrnAmt><sshPrnamt>22492</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>22492</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Kbr Inc</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>48242W106</cusip>
+<value>64194</value>
+<shrsOrPrnAmt><sshPrnamt>1158535</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>1158535</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Lamb Weston Hldgs Inc</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>513272104</cusip>
+<value>58283</value>
+<shrsOrPrnAmt><sshPrnamt>539209</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>539209</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Louisiana Pac Corp</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>546347105</cusip>
+<value>9571</value>
+<shrsOrPrnAmt><sshPrnamt>135132</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>135132</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Marvell Technology Inc</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>573874104</cusip>
+<value>21928</value>
+<shrsOrPrnAmt><sshPrnamt>363585</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>363585</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Microsoft Corp</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>594918104</cusip>
+<value>408425</value>
+<shrsOrPrnAmt><sshPrnamt>1086120</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>1086120</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Natera Inc</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>632307104</cusip>
+<value>55939</value>
+<shrsOrPrnAmt><sshPrnamt>893030</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>893030</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Newmont Corp</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>651639106</cusip>
+<value>19629</value>
+<shrsOrPrnAmt><sshPrnamt>474250</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>474250</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>News Corp New</nameOfIssuer>
+<titleOfClass>CL A</titleOfClass>
+<cusip>65249B109</cusip>
+<value>99308</value>
+<shrsOrPrnAmt><sshPrnamt>4045120</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>4045120</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>News Corp New</nameOfIssuer>
+<titleOfClass>CL B</titleOfClass>
+<cusip>65249B208</cusip>
+<value>25092</value>
+<shrsOrPrnAmt><sshPrnamt>975600</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>975600</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Nutanix Inc</nameOfIssuer>
+<titleOfClass>CL A</titleOfClass>
+<cusip>67059N108</cusip>
+<value>10330</value>
+<shrsOrPrnAmt><sshPrnamt>216600</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>216600</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Nvidia Corporation</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>67066G104</cusip>
+<value>305795</value>
+<shrsOrPrnAmt><sshPrnamt>617494</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>617494</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Nvidia Corporation</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>67066G104</cusip>
+<value>242410</value>
+<shrsOrPrnAmt><sshPrnamt>489500</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<putCall>Call</putCall>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>489500</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Option Care Health Inc</nameOfIssuer>
+<titleOfClass>COM NEW</titleOfClass>
+<cusip>68404L201</cusip>
+<value>49060</value>
+<shrsOrPrnAmt><sshPrnamt>1456215</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>1456215</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Palo Alto Networks Inc</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>697435105</cusip>
+<value>19083</value>
+<shrsOrPrnAmt><sshPrnamt>64715</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>64715</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Pure Storage Inc</nameOfIssuer>
+<titleOfClass>CL A</titleOfClass>
+<cusip>74624M102</cusip>
+<value>18944</value>
+<shrsOrPrnAmt><sshPrnamt>531247</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>531247</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Recursion Pharmaceuticals In</nameOfIssuer>
+<titleOfClass>CL A</titleOfClass>
+<cusip>75629V104</cusip>
+<value>8941</value>
+<shrsOrPrnAmt><sshPrnamt>906767</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>906767</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Schwab Charles Corp</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>808513105</cusip>
+<value>4933</value>
+<shrsOrPrnAmt><sshPrnamt>71700</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>71700</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Seagate Technology Hldngs Pl</nameOfIssuer>
+<titleOfClass>ORD SHS</titleOfClass>
+<cusip>G7997R103</cusip>
+<value>180652</value>
+<shrsOrPrnAmt><sshPrnamt>2116108</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>2116108</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Sensei Biotherapeutics Inc</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>81728A108</cusip>
+<value>69</value>
+<shrsOrPrnAmt><sshPrnamt>100000</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>100000</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Spdr Ser Tr</nameOfIssuer>
+<titleOfClass>S&amp;P REGL BKG</titleOfClass>
+<cusip>78464A698</cusip>
+<value>8072</value>
+<shrsOrPrnAmt><sshPrnamt>153965</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>153965</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Sphere Entertainment Co</nameOfIssuer>
+<titleOfClass>CL A</titleOfClass>
+<cusip>55826T102</cusip>
+<value>10010</value>
+<shrsOrPrnAmt><sshPrnamt>294751</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>294751</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Take-Two Interactive Softwar</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>874054109</cusip>
+<value>10277</value>
+<shrsOrPrnAmt><sshPrnamt>63850</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>63850</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Teck Resources Ltd</nameOfIssuer>
+<titleOfClass>CL B</titleOfClass>
+<cusip>878742204</cusip>
+<value>233548</value>
+<shrsOrPrnAmt><sshPrnamt>5524602</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>5524602</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Tempur Sealy Intl Inc</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>88023U101</cusip>
+<value>38182</value>
+<shrsOrPrnAmt><sshPrnamt>749100</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>749100</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Tko Group Holdings Inc</nameOfIssuer>
+<titleOfClass>CL A</titleOfClass>
+<cusip>87256C101</cusip>
+<value>26655</value>
+<shrsOrPrnAmt><sshPrnamt>326735</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>326735</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Ubs Group Ag</nameOfIssuer>
+<titleOfClass>SHS</titleOfClass>
+<cusip>H42097107</cusip>
+<value>74887</value>
+<shrsOrPrnAmt><sshPrnamt>2414735</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>2414735</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Universal Display Corp</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>91347P105</cusip>
+<value>5432</value>
+<shrsOrPrnAmt><sshPrnamt>28400</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>28400</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Veeva Sys Inc</nameOfIssuer>
+<titleOfClass>CL A COM</titleOfClass>
+<cusip>922475108</cusip>
+<value>18424</value>
+<shrsOrPrnAmt><sshPrnamt>95700</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>95700</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Vertiv Holdings Co</nameOfIssuer>
+<titleOfClass>COM CL A</titleOfClass>
+<cusip>92537N108</cusip>
+<value>111117</value>
+<shrsOrPrnAmt><sshPrnamt>2313500</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>2313500</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Vistra Corp</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>92840M102</cusip>
+<value>91873</value>
+<shrsOrPrnAmt><sshPrnamt>2385061</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>2385061</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Warby Parker Inc</nameOfIssuer>
+<titleOfClass>CL A COM</titleOfClass>
+<cusip>93403J106</cusip>
+<value>9504</value>
+<shrsOrPrnAmt><sshPrnamt>674039</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>674039</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Western Digital Corp.</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>958102105</cusip>
+<value>12045</value>
+<shrsOrPrnAmt><sshPrnamt>230000</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>230000</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Woodward Inc</nameOfIssuer>
+<titleOfClass>COM</titleOfClass>
+<cusip>980745103</cusip>
+<value>55083</value>
+<shrsOrPrnAmt><sshPrnamt>404635</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>404635</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+<infoTable><nameOfIssuer>Zoominfo Technologies Inc</nameOfIssuer>
+<titleOfClass>COMMON STOCK</titleOfClass>
+<cusip>98980F104</cusip>
+<value>17087</value>
+<shrsOrPrnAmt><sshPrnamt>924100</sshPrnamt><sshPrnamtType>SH</sshPrnamtType></shrsOrPrnAmt>
+<investmentDiscretion>DFND</investmentDiscretion>
+<votingAuthority><Sole>924100</Sole>
+<Shared>0</Shared>
+<None>0</None></votingAuthority></infoTable>
+</informationTable>

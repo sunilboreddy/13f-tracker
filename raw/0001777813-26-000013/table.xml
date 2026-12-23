@@ -1,0 +1,743 @@
+<?xml version="1.0" encoding="UTF-8"?><informationTable xmlns="http://www.sec.gov/edgar/document/thirteenf/informationtable" xmlns:a="urn:crystal-reports:schemas:report-detail" xmlns:n1="http://www.sec.gov/edgar/document/thirteenf/informationtable" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sec.gov/edgar/document/thirteenf/informationtable eis_13FDocument.xsd">
+    <infoTable>
+        <nameOfIssuer>AFFIRM HLDGS INC</nameOfIssuer>
+        <titleOfClass>COM CL A</titleOfClass>
+        <cusip>00827B106</cusip>
+        <value>67051332</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>968530</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>968530</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>AKAMAI TECHNOLOGIES INC</nameOfIssuer>
+        <titleOfClass>COM</titleOfClass>
+        <cusip>00971T101</cusip>
+        <value>202931114</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>1908144</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>1908144</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>ALPHABET INC</nameOfIssuer>
+        <titleOfClass>CAP STK CL A</titleOfClass>
+        <cusip>02079K305</cusip>
+        <value>688160000</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>2000000</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <putCall>Call</putCall>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>0</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>AMAZON COM INC</nameOfIssuer>
+        <titleOfClass>COM</titleOfClass>
+        <cusip>023135106</cusip>
+        <value>141056522</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>566151</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>566151</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>AMBIQ MICRO INC</nameOfIssuer>
+        <titleOfClass>COMMON STOCK</titleOfClass>
+        <cusip>023193105</cusip>
+        <value>60362354</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>885468</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>885468</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>ASTERA LABS INC</nameOfIssuer>
+        <titleOfClass>COM</titleOfClass>
+        <cusip>04626A103</cusip>
+        <value>875367963</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>2459106</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>2459106</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>AUTODESK INC</nameOfIssuer>
+        <titleOfClass>COM</titleOfClass>
+        <cusip>052769106</cusip>
+        <value>46142184</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>220776</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>220776</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>BITGO HOLDINGS INC</nameOfIssuer>
+        <titleOfClass>COM SHS CL A</titleOfClass>
+        <cusip>091947101</cusip>
+        <value>221208</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>29893</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>29893</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>CARVANA CO</nameOfIssuer>
+        <titleOfClass>CL A</titleOfClass>
+        <cusip>146869102</cusip>
+        <value>155382756</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>2484534</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>2484534</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>CEREBRAS SYSTEMS INC</nameOfIssuer>
+        <titleOfClass>COM CL A</titleOfClass>
+        <cusip>15675D103</cusip>
+        <value>619612644</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>3487828</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>3487828</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>CIENA CORP</nameOfIssuer>
+        <titleOfClass>COM NEW</titleOfClass>
+        <cusip>171779309</cusip>
+        <value>365480115</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>1038827</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>1038827</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>COHERENT CORP</nameOfIssuer>
+        <titleOfClass>COM</titleOfClass>
+        <cusip>19247G107</cusip>
+        <value>180352971</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>626639</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>626639</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>COMPASS INC</nameOfIssuer>
+        <titleOfClass>CL A</titleOfClass>
+        <cusip>20464U100</cusip>
+        <value>50724824</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>5712255</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>5712255</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>COREWEAVE INC</nameOfIssuer>
+        <titleOfClass>COM CL A</titleOfClass>
+        <cusip>21873S108</cusip>
+        <value>176565233</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>2026690</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>2026690</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>CREDO TECHNOLOGY GROUP HOLDI</nameOfIssuer>
+        <titleOfClass>ORDINARY SHARES</titleOfClass>
+        <cusip>G25457105</cusip>
+        <value>164914863</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>846629</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>846629</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>EQUIPMENTSHARE COM INC</nameOfIssuer>
+        <titleOfClass>COM CL A</titleOfClass>
+        <cusip>29445S100</cusip>
+        <value>3807452</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>219197</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>219197</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>FERVO ENERGY CO</nameOfIssuer>
+        <titleOfClass>CL A COM</titleOfClass>
+        <cusip>31556C106</cusip>
+        <value>136647</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>10055</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>10055</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>FIGMA INC</nameOfIssuer>
+        <titleOfClass>CLASS A COM STK</titleOfClass>
+        <cusip>316841105</cusip>
+        <value>269196813</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>12806699</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>12806699</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>GITLAB INC</nameOfIssuer>
+        <titleOfClass>CLASS A COM</titleOfClass>
+        <cusip>37637K108</cusip>
+        <value>133592477</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>2827354</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>2827354</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>HUT 8 CORP</nameOfIssuer>
+        <titleOfClass>COM</titleOfClass>
+        <cusip>44812J104</cusip>
+        <value>23276188</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>270339</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>270339</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>INNIO NV</nameOfIssuer>
+        <titleOfClass>ORDINARY SHARES</titleOfClass>
+        <cusip>N52A8C105</cusip>
+        <value>6492915</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>358131</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>358131</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>INTEL CORP</nameOfIssuer>
+        <titleOfClass>COM</titleOfClass>
+        <cusip>458140100</cusip>
+        <value>80568167</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>670117</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>670117</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>INVESCO QQQ TR</nameOfIssuer>
+        <titleOfClass>UNIT SER 1</titleOfClass>
+        <cusip>46090E103</cusip>
+        <value>3772827000</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>5100000</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <putCall>Put</putCall>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>5100000</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>META PLATFORMS INC</nameOfIssuer>
+        <titleOfClass>CL A</titleOfClass>
+        <cusip>30303M102</cusip>
+        <value>632656459</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>872413</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>872413</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>META PLATFORMS INC</nameOfIssuer>
+        <titleOfClass>CL A</titleOfClass>
+        <cusip>30303M102</cusip>
+        <value>1377842000</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>1900000</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <putCall>Call</putCall>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>0</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>MICRON TECHNOLOGY INC</nameOfIssuer>
+        <titleOfClass>COM</titleOfClass>
+        <cusip>595112103</cusip>
+        <value>323334378</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>303569</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>303569</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>MICROSOFT CORP</nameOfIssuer>
+        <titleOfClass>COM</titleOfClass>
+        <cusip>594918104</cusip>
+        <value>141548090</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>275976</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>275976</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>NEBIUS GROUP N.V.</nameOfIssuer>
+        <titleOfClass>SHS CLASS A</titleOfClass>
+        <cusip>N97284108</cusip>
+        <value>266731453</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>1130793</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>1130793</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>NOKIA CORP</nameOfIssuer>
+        <titleOfClass>SPONSORED ADR</titleOfClass>
+        <cusip>654902204</cusip>
+        <value>15015920</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>1480860</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>1480860</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>NVIDIA CORPORATION</nameOfIssuer>
+        <titleOfClass>COM</titleOfClass>
+        <cusip>67066G104</cusip>
+        <value>337141636</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>1476231</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>1476231</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>ON HLDG AG</nameOfIssuer>
+        <titleOfClass>NAMEN AKT A</titleOfClass>
+        <cusip>H5919C104</cusip>
+        <value>192179708</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>6490365</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>6490365</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>PALO ALTO NETWORKS INC</nameOfIssuer>
+        <titleOfClass>COM</titleOfClass>
+        <cusip>697435105</cusip>
+        <value>230004746</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>578905</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>578905</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>PDF SOLUTIONS INC</nameOfIssuer>
+        <titleOfClass>COM</titleOfClass>
+        <cusip>693282105</cusip>
+        <value>33938091</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>664801</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>664801</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>QUANTINUUM INC</nameOfIssuer>
+        <titleOfClass>CL A COM</titleOfClass>
+        <cusip>74768A104</cusip>
+        <value>1933214</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>40225</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>40225</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>ROGERS CORP</nameOfIssuer>
+        <titleOfClass>COM</titleOfClass>
+        <cusip>775133101</cusip>
+        <value>29238072</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>191111</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>191111</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>SAMSARA INC</nameOfIssuer>
+        <titleOfClass>COM CL A</titleOfClass>
+        <cusip>79589L106</cusip>
+        <value>93880140</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>2462107</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>2462107</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>SPACE EXPLORATION TECHN CORP</nameOfIssuer>
+        <titleOfClass>CLASS A COM STK</titleOfClass>
+        <cusip>84615Q103</cusip>
+        <value>4134477306</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>27406054</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>27406054</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>TABOOLA.COM LTD</nameOfIssuer>
+        <titleOfClass>ORD SHS</titleOfClass>
+        <cusip>M8744T106</cusip>
+        <value>2832379</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>842970</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>842970</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>TESLA INC</nameOfIssuer>
+        <titleOfClass>COM</titleOfClass>
+        <cusip>88160R101</cusip>
+        <value>27892679</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>78613</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>78613</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>TTM TECHNOLOGIES INC</nameOfIssuer>
+        <titleOfClass>COM</titleOfClass>
+        <cusip>87305R109</cusip>
+        <value>26457034</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>215378</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>215378</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>TWILIO INC</nameOfIssuer>
+        <titleOfClass>CL A</titleOfClass>
+        <cusip>90138F102</cusip>
+        <value>212674572</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>727192</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>727192</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>UNITY SOFTWARE INC</nameOfIssuer>
+        <titleOfClass>COM</titleOfClass>
+        <cusip>91332U101</cusip>
+        <value>316417387</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>7730696</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>7730696</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>UNITY SOFTWARE INC</nameOfIssuer>
+        <titleOfClass>COM</titleOfClass>
+        <cusip>91332U101</cusip>
+        <value>196464000</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>4800000</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <putCall>Call</putCall>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>0</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>VANECK ETF TRUST</nameOfIssuer>
+        <titleOfClass>SEMICONDUCTR ETF</titleOfClass>
+        <cusip>92189F676</cusip>
+        <value>1218000000</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>2000000</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <putCall>Put</putCall>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>2000000</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>VEECO INSTRS INC DEL</nameOfIssuer>
+        <titleOfClass>COM</titleOfClass>
+        <cusip>922417100</cusip>
+        <value>12465446</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>240182</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>240182</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+    <infoTable>
+        <nameOfIssuer>WAYFAIR INC</nameOfIssuer>
+        <titleOfClass>CL A</titleOfClass>
+        <cusip>94419L101</cusip>
+        <value>87369633</value>
+        <shrsOrPrnAmt>
+            <sshPrnamt>851888</sshPrnamt>
+            <sshPrnamtType>SH</sshPrnamtType>
+        </shrsOrPrnAmt>
+        <investmentDiscretion>SOLE</investmentDiscretion>
+        <votingAuthority>
+            <Sole>851888</Sole>
+            <Shared>0</Shared>
+            <None>0</None>
+        </votingAuthority>
+    </infoTable>
+</informationTable>

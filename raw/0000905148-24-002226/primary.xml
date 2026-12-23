@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edgarSubmission xmlns:com="http://www.sec.gov/edgar/common" xmlns="http://www.sec.gov/edgar/thirteenffiler">
+  <schemaVersion>X0202</schemaVersion>
+  <headerData>
+    <submissionType>13F-HR</submissionType>
+    <filerInfo>
+      <liveTestFlag>LIVE</liveTestFlag>
+      <filer>
+        <credentials>
+          <cik>0001103804</cik>
+          <ccc>XXXXXXXX</ccc>
+        </credentials>
+      </filer>
+      <periodOfReport>06-30-2024</periodOfReport>
+    </filerInfo>
+  </headerData>
+  <formData>
+    <coverPage>
+      <reportCalendarOrQuarter>06-30-2024</reportCalendarOrQuarter>
+      <isAmendment>false</isAmendment>
+      <filingManager>
+        <name>VIKING GLOBAL INVESTORS LP</name>
+        <address>
+          <com:street1>600 WASHINGTON BLVD.</com:street1>
+          <com:street2>FLOOR 11</com:street2>
+          <com:city>STAMFORD</com:city>
+          <com:stateOrCountry>CT</com:stateOrCountry>
+          <com:zipCode>06901</com:zipCode>
+        </address>
+      </filingManager>
+      <reportType>13F HOLDINGS REPORT</reportType>
+      <form13FFileNumber>028-05515</form13FFileNumber>
+      <crdNumber>000132272</crdNumber>
+      <secFileNumber>801-72433</secFileNumber>
+      <provideInfoForInstruction5>N</provideInfoForInstruction5>
+    </coverPage>
+    <signatureBlock>
+      <name>Scott M. Hendler</name>
+      <title>Deputy General Counsel</title>
+      <phone>212-672-7050</phone>
+      <signature>/s/ Scott M. Hendler</signature>
+      <city>Stamford</city>
+      <stateOrCountry>CT</stateOrCountry>
+      <signatureDate>08-14-2024</signatureDate>
+    </signatureBlock>
+    <summaryPage>
+      <otherIncludedManagersCount>0</otherIncludedManagersCount>
+      <tableEntryTotal>82</tableEntryTotal>
+      <tableValueTotal>26019824561</tableValueTotal>
+    </summaryPage>
+  </formData>
+</edgarSubmission>
