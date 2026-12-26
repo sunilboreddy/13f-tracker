@@ -5,8 +5,8 @@ Read README.md first.
 ## Status
 - Live page: https://claude.ai/artifact/2YLUHk6gdyzYZhBgbf5ffr (private to the owner). Update this one, never create a second.
 - Real figures to Q3 2026. `README.md` has the commands, the method, and how to update the page and add firms.
-- "Add a firm" saves requests; nothing processes them automatically yet.
-- Not set up yet: scheduled updates.
+- "Add a firm" saves requests; the scheduled update processes them.
+- Scheduled task "13F money flow quarterly update" runs on 20 February, May, August and November, 10:24 London time. No run has completed yet.
 - The prototype (https://claude.ai/artifact/S7iUbcTEr8g6wXH4yBzABj) is finished with; it does not need updating.
 
 ## Agreed with the owner
@@ -15,9 +15,6 @@ Read README.md first.
 - It is a long-lived, live page: new quarters and new firms must be easy to add.
 
 - Layout: money flow as home, opening on stocks with a switch to sectors; firms second; three years by sector third.
-
-## Proposed, not yet confirmed by the owner
-- Scheduled update after each deadline (mid-February, May, August, November).
 
 ## Data rules
 - Measure flow by change in shares held times quarter-end price, not change in value. Adjust for stock splits.
