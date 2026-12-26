@@ -1,14 +1,15 @@
 """Write app/data.json, the figures the live page reads, from data/flows.json. Run after build.py."""
 import json,re,unicodedata
 from pathlib import Path
-ROOT=Path(__file__).parent; D=json.loads((ROOT/"data"/"flows.json").read_text()); Q=D["quarters"][1:]
+ROOT=Path(__file__).parent; D=json.loads((ROOT/"data"/"flows.json").read_text()); Q=D["quarters"][1:][-12:]   # the page shows the latest three years
 man=json.loads((ROOT/"manifest.json").read_text())
 firms=sorted(D["firms"],key=lambda f:f["group"]!="core")          # stable: core first, then systematic
 pairs=lambda L:list(zip(L[::2],L[1::2])); use={}
 ix=lambda i:use.setdefault(i,len(use))
 def slug(n): return re.sub(r"[^a-z0-9]+","-",unicodedata.normalize("NFKD",n).encode("ascii","ignore").decode().lower()).strip("-") or "x"
 flow,net,count,new,rest=[],[],[],[],[]
-for j,q in enumerate(Q,1):
+for q in Q:
+    j=D["quarters"].index(q)
     a,n,c,l,o=[],[],[],[],[]
     for f in firms:
         P=pairs(D["flows"][q][f["id"]]); n.append(round(sum(v for _,v in P),1)); c.append(len(P))
