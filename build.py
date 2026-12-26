@@ -85,7 +85,7 @@ def main():
         c=rename.get(c,(c,))[0]; x=co[c]; t=x.get("ticker"); s=ov["sectorByCusip"].get(c) or ov["sectorByTicker"].get(t) or sic_sector(x.get("sic"))
         key=x["cik"] if x.get("cik") and s!=SECTORS[7] and c not in ov["separate"] else c     # share classes of one company count as one stock; each fund stays separate
         return key,ov["nameByCusip"].get(c) or ov["nameByTicker"].get(t) or tidy(x["name"]),s
-    flows,listed,est,odd,weight=[],[],[],[],{}
+    flows,listed,est,odd,weight,before=[],[],[],[],{},{}
     for a,q in zip(Q,Q[1:]):
         adj=[x for x in ov["adjustments"] if x["quarter"]==q]; mult={x["old"]:(x["new"],x["ratio"]) for x in adj if x["kind"]!="spinoff"}
         for f in(x["id"] for x in firms):
@@ -112,24 +112,33 @@ def main():
                 k,n,s=stock(c); v=d*p; w=weight.setdefault(k,{}); w[n,s]=w.get((n,s),0)+abs(v)
                 if c in cur and c not in prev and f in core and newly_listed(c,q): listed.append((q,f,k,v)); continue
                 flows.append((q,f,k,v))
+                before[q,f,k]=before.get((q,f,k),0)+prev.get(c,0)*p     # what it held before, at the same price: tells new from added
                 if e: est.append((q,f,n,v))
                 if c in cur and c in prev and c in ppx and prev[c]:
                     r1,r2=ppx[c]/p,cur[c]/prev[c]
                     for m in(1.5,2,3,4,5,6,8,10,15,20,25,50):
                         for g in(m,1/m):
                             if abs(r1/g-1)<.12 and abs(r2/g-1)<.02 and abs(v)>5e6: odd.append((q,f,n,round(r1,2),round(r2,3),round(v/1e6)))
+    holds={}
+    for (f,q),p in pos.items():
+        for c,(s,v) in p.items():
+            k,n,x=stock(c); holds[q,f,k]=holds.get((q,f,k),0)+v; w=weight.setdefault(k,{}); w[n,x]=w.get((n,x),0)+v*1e-9
     seen={k:max(sorted(w),key=w.get) for k,w in weight.items()}   # a company is named after its most traded share class
     def total(L):
         d={}
         for q,f,k,v in L: d[q,f,k]=d.get((q,f,k),0)+v
         return d
-    flows,listed=total(flows),total(listed); keys=sorted({k for _,_,k in [*flows,*listed]},key=lambda k:(seen[k][0],str(k))); ix={k:i for i,k in enumerate(keys)}
+    flows,listed=total(flows),total(listed); keys=sorted({k for _,_,k in [*flows,*listed,*holds]},key=lambda k:(seen[k][0],str(k))); ix={k:i for i,k in enumerate(keys)}
     out=dict(quarters=Q,sectors=SECTORS,firms=[dict(id=f["id"],name=f["name"],group=f["group"],
         value=[round(sum(v for _,v in pos.get((f["id"],q),{}).values())/1e6) for q in Q],**({"since":since[f["id"]]} if since[f["id"]]>Q[0] else {}),
         **{k:[round(apart.get((f["id"],q),{}).get(k,0)/1e6) for q in Q] for k in("calls","puts","notes","warrants","own") if any(apart.get((f["id"],q),{}).get(k) for q in Q)}) for f in firms],
         stocks=[[seen[k][0],SECTORS.index(seen[k][1])] for k in keys],
         # flows and listed: quarter -> firm -> [stock number, $ millions, ...]
-        **{n:{q:{f["id"]:[y for (a,b,k),v in sorted(L.items(),key=lambda t:-abs(t[1])) if a==q and b==f["id"] and abs(v)>=5e4 for y in(ix[k],round(v/1e6,1))] for f in firms} for q in Q[1:]} for n,L in(("flows",flows),("listed",listed))})
+        **{n:{q:{f["id"]:[y for (a,b,k),v in sorted(L.items(),key=lambda t:-abs(t[1])) if a==q and b==f["id"] and abs(v)>=5e4 for y in(ix[k],round(v/1e6,1))] for f in firms} for q in Q[1:]} for n,L in(("flows",flows),("listed",listed))},
+        # before: what each line in flows was worth before the change, at the same price ($ millions, same order). 0 means a new position.
+        before={q:{f["id"]:[round(before.get((q,f["id"],k),0)/1e6,1) for (a,b,k),v in sorted(flows.items(),key=lambda t:-abs(t[1])) if a==q and b==f["id"] and abs(v)>=5e4] for f in firms} for q in Q[1:]},
+        # holdings: quarter -> firm -> [stock number, $ millions, ...], largest first
+        holdings={q:{f["id"]:[y for (a,b,k),v in sorted(holds.items(),key=lambda t:-t[1]) if a==q and b==f["id"] for y in(ix[k],round(v/1e6,1))] for f in firms} for q in Q[1:]})
     (ROOT/"data"/"flows.json").write_text(json.dumps(out,separators=(",",":"),ensure_ascii=False))
     chk=dict(filings=[dict(firm=c["firm"],cik=c["cik"],period=c["period"],form=c["form"],amendment=c["amendment"],acc=c["acc"],used=c["used"],unit=c["unit"],lines=c["lines"],
         linesMatch=c["lines"]==c["entries"],sum=round(c["sum"]*c["unit"]),stated=round(c["stated"]*c["unit"]),difference=round((c["sum"]-c["stated"])*c["unit"])) for c in checks],

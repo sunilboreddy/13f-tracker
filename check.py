@@ -5,6 +5,10 @@ ROOT=Path(__file__).parent; J=lambda p:json.loads((ROOT/p).read_text())
 D,C,ov=J("data/flows.json"),J("data/checks.json"),J("overrides.json"); core={f["id"] for f in D["firms"] if f["group"]=="core"}; q=D["quarters"][-1]; bad=[]
 for f in D["firms"]:
     if not f["value"][-1]: bad.append(f"{f['name']} has no holdings for {q}.")
+for f in D["firms"]:
+    for a,v in zip(D["quarters"][1:],f["value"][1:]):
+        L=D["holdings"][a][f["id"]]
+        if abs(sum(L[1::2])-v)>max(1,.05*len(L)): bad.append(f"{f['name']} {a}: listed holdings add up to ${sum(L[1::2]):,.0f}M, not ${v:,}M.")
 for c in C["filings"]:
     if not c["linesMatch"]: bad.append(f"{c['firm']} {c['period']}: the filing says it has a different number of lines than were read ({c['acc']}).")
     if abs(c["difference"])>max(1e4,1e-4*c["stated"]): bad.append(f"{c['firm']} {c['period']}: holdings differ from the stated total by ${c['difference']:,} ({c['acc']}).")

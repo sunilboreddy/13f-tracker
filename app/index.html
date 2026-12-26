@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>13F money flow</title>
-<meta name="claude:search" content="Shows where large investment firms are moving money, from their quarterly SEC 13F filings. Step through quarters, switch between stocks and sectors, open any stock, sector or firm, and see three years of buying and selling by sector. White page with blue bars for buying and orange bars for selling. A hedge fund holdings or superinvestor tracker.">
+<meta name="claude:search" content="Shows where large investment firms are moving money, from their quarterly SEC 13F filings. Step through quarters, switch between stocks and sectors, see what each firm owns and who owns each stock, and see three years of buying and selling by sector. White page with blue bars for buying and orange bars for selling. A hedge fund holdings or superinvestor tracker.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1318" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-title" content="13F">
@@ -27,7 +27,9 @@ h1{margin:0;font-size:30px;line-height:1.1;letter-spacing:-.02em;text-wrap:balan
 h2{margin:24px 0 2px;font-size:18px}
 p{margin:12px 0 0;max-width:68ch}
 .small{font-size:13px;color:var(--mute)}.mute{color:var(--mute)}
-.lead{font-size:18px;margin:6px 0 18px}
+.lead{font-size:18px;margin:6px 0 18px}.seg+.lead{margin-top:18px}.top{margin:0 0 8px;font-size:16px}
+.seg button{flex:1;min-height:44px;font-weight:600}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.more{min-height:48px;width:100%;color:var(--in);font-weight:600;border-bottom:1px solid var(--rule)}
 .bar{display:flex;align-items:center;justify-content:space-between;margin:0 -10px 8px}
 .bar button{width:44px;height:44px;display:grid;place-items:center}
 .bar button:disabled{opacity:.25;cursor:default}
@@ -109,16 +111,25 @@ const qn=q=>'Q'+Math.ceil(+q.slice(5,7)/3)+' '+q.slice(0,4);
 // Requests to add a firm need Claude's database, so that screen shows only there. On its own site the page is installable instead.
 const IN_CLAUDE=!!window.claude;
 if(!IN_CLAUDE&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-let D,Q,F,N,CORE,q=0,reqs=[],scrolls={},last='';
+let D,Q,F,N,W,H,CORE,side='moves',all=false,q=0,reqs=[],scrolls={},last='';
 
 // ---- figures
 const flow=(f,s,k)=>F[k][f].get(s)||0;
 const net=a=>{const z=a.filter(r=>Math.abs(r.v)>=.05).sort((x,y)=>y.v-x.v);return [z.filter(r=>r.v>0),z.filter(r=>r.v<0).reverse()]};
+// what a firm did, against what it held before at the same price
+const did=(f,s,k)=>{const v=flow(f,s,k),w=W[k][f].get(s);if(!v)return N[k][f].has(s)?'Newly listed':'No change';
+ if(w===undefined)return v>0?'Added':'Trimmed';if(w<.05)return 'New position';const p=v/w;
+ if(v<0)return H[k][f].has(s)?'Trimmed '+(p>-.01?'under 1':Math.min(99,Math.round(-p*100)))+'%':'Sold out';
+ return p>=9?'Added, now '+Math.round(p+1)+'x':'Added '+(p<.01?'under 1':Math.round(p*100))+'%'};
+const owners=(s,k)=>CORE.filter(f=>H[k][f].has(s)).map(f=>({f,v:H[k][f].get(s)})).sort((a,b)=>b.v-a.v);
+const span=k=>{const y=k.slice(0,4),m=+k.slice(5,7);return ['January to March','April to June','July to September','October to December'][m/3-1]+' '+y};
 const who=(t,v)=>{const hit=t.map((x,i)=>[x,i]).filter(([x])=>v>0?x>0:x<0),w=v>0?'bought':'sold';return hit.length===1?'Only '+D.firms[CORE[hit[0][1]]].name+' '+w:hit.length+' of '+CORE.length+' '+w};
+const whoStock=(t,v,s,k)=>{const hit=CORE.filter((f,i)=>v>0?t[i]>0:t[i]<0);if(hit.length===1)return 'Only '+D.firms[hit[0]].name+': '+did(hit[0],s,k).toLowerCase().replace(' position','');
+ const n=hit.filter(f=>did(f,s,k)===(v>0?'New position':'Sold out')).length;return who(t,v)+(n?', '+n+(v>0?' new':' sold out'):'')};
 function tally(k){
  const by=new Map(),bs=D.sectors.map(()=>CORE.map(()=>0));
  CORE.forEach((f,c)=>F[k][f].forEach((v,s)=>{if(!by.has(s))by.set(s,CORE.map(()=>0));by.get(s)[c]+=v;bs[D.stocks[s][1]][c]+=v}));
- return {stocks:[...by].map(([s,t])=>{const v=sum(t);return {name:D.stocks[s][0],v,note:who(t,v),to:'stock-'+D.stocks[s][2]}}),
+ return {stocks:[...by].map(([s,t])=>{const v=sum(t);return {name:D.stocks[s][0],v,note:whoStock(t,v,s,k),to:'stock-'+D.stocks[s][2]}}),
   sectors:bs.map((t,i)=>{const v=sum(t);return {name:D.sectors[i],v,note:who(t,v),to:'sector-'+slug(D.sectors[i])}})};
 }
 const fresh=(k,pick)=>{const m=new Map();CORE.forEach(f=>N[k][f].forEach((v,s)=>{const x=pick(f,s);if(x!==null)m.set(x,(m.get(x)||0)+v)}));return [...m].sort((a,b)=>b[1]-a[1])};
@@ -135,10 +146,10 @@ const SCREENS={
  flow(sectors){
   const t=tally(q),[a,b]=net(t.sectors.filter(r=>r.name!=='Not assigned'));
   const head=a[0]?a[0].name+' drew the most money'+(b[0]?', '+b[0].name.toLowerCase()+' lost the most':''):'No sector gained money'+(b[0]?', '+b[0].name.toLowerCase()+' lost the most':'');
-  return `<h1 tabindex="-1">${esc(head)}</h1><div class="seg"><a href="#flow"${sectors?'':' aria-current="true"'}>Stocks</a><a href="#sectors"${sectors?' aria-current="true"':''}>Sectors</a></div>`+
+  return `<p class="top">What ${CORE.length} big investors bought and sold, ${span(Q[q])}</p><h1 tabindex="-1">${esc(head)}</h1><div class="seg"><a href="#flow"${sectors?'':' aria-current="true"'}>Stocks</a><a href="#sectors"${sectors?' aria-current="true"':''}>Sectors</a></div>`+
    pair(sectors?t.sectors:t.stocks,'Money moving in','Money moving out',10,'Nothing gained money this quarter.','Nothing lost money this quarter.')+
    listed(fresh(q,(f,s)=>s).map(([s,v])=>({name:D.stocks[s][0],v,to:'stock-'+D.stocks[s][2]})))+
-   `<p class="small">Covers the ${CORE.length} stock-picking firms. Amounts are the change in shares held, multiplied by the quarter-end price and adjusted for stock splits. Options are left out. Shares lost in a takeover count as sold. Sectors are our own grouping.</p>`+
+   `<p class="small">Covers the ${CORE.length} stock-picking firms. Amounts are the change in shares held, multiplied by the quarter-end price and adjusted for stock splits, so a price rise alone doesn't count as buying. Options are left out. Shares lost in a takeover count as sold. Sectors are our own grouping.</p>`+
    `<p class="small">Source: SEC 13F filings, latest filed ${new Date(D.updated+'T12:00').toLocaleDateString('en-US',{day:'numeric',month:'long',year:'numeric'})}. Firms file up to 45 days after a quarter ends.</p>`;
  },
  firms(){
@@ -160,7 +171,7 @@ const SCREENS={
   const firm=kind==='firm',hit=s=>kind==='sector'?D.stocks[s][1]===i:s===i;
   const one=(f,k)=>{if(kind==='stock')return flow(f,i,k);let t=0;F[k][f].forEach((v,s)=>{if(hit(s))t+=v});return t};
   const t=Q.map((_,k)=>firm?D.net[k][i]:sum(CORE.map(f=>one(f,k)))),m=Math.max(1,...t.map(Math.abs));
-  const items=firm?[...F[q][i]].map(([s,v])=>({name:D.stocks[s][0],v,note:D.sectors[D.stocks[s][1]],to:'stock-'+D.stocks[s][2]})):CORE.map(f=>({name:D.firms[f].name,v:one(f,q),note:'',to:'firm-'+D.firms[f].id}));
+  const items=firm?[...F[q][i]].map(([s,v])=>({name:D.stocks[s][0],v,note:did(i,s,q),to:'stock-'+D.stocks[s][2]})):CORE.map(f=>({name:D.firms[f].name,v:one(f,q),note:kind==='stock'?did(f,i,q):'',to:'firm-'+D.firms[f].id}));
   const name=firm?D.firms[i].name:kind==='sector'?D.sectors[i]:D.stocks[i][0];
   let more='',apart='',stocks='';
   if(firm){const [a,b]=net(items),n=D.count[q][i]-Math.min(12,a.length)-Math.min(12,b.length),[c,p,own]=D.rest[q][i];
@@ -169,9 +180,28 @@ const SCREENS={
    if(own)apart+=`Its stake in its own companies, ${plain(own)}, is not counted either.`}
   if(kind==='sector')stocks=pair(tally(q).stocks.filter(r=>D.stocks[SLUG.get(r.to.slice(6))][1]===i),'Stocks bought most','Stocks sold most',8,'None this quarter.','None this quarter.');
   const nl=firm&&!D.firms[i].core?[]:fresh(q,(f,s)=>firm?(f===i?s:null):hit(s)?f:null).map(([k,v])=>firm?{name:D.stocks[k][0],v,to:'stock-'+D.stocks[k][2]}:{name:D.firms[k].name,v,to:'firm-'+D.firms[k].id});
-  return `<a class="back" href="#${firm?'firms':kind==='sector'?'sectors':'flow'}" data-back>Back</a><h1 tabindex="-1">${esc(name)}</h1><p class="lead">${Math.abs(t[q])<.05?'No net change':money(t[q])+' net'} in ${qn(Q[q])}</p>`+
-   `<div class="cols big">${columns(t,70,m).map(([h,v,k])=>`<button type="button" data-q="${k}" aria-pressed="${k===q}" aria-label="${qn(Q[k])}: ${money(v)}">${h}</button>`).join('')}</div><div class="ends small"><span>${qn(Q[0])}</span><span>Tap a column</span><span>${qn(Q.at(-1))}</span></div>`+
-   stocks+pair(items,firm?'Bought':'Firms buying',firm?'Sold':'Firms selling',firm?12:99,'No buying this quarter.','No selling this quarter.')+more+listed(nl)+(apart?`<p class="small">${apart}</p>`:'');
+  const back=`<a class="back" href="#${firm?'firms':kind==='sector'?'sectors':'flow'}">Back</a><h1 tabindex="-1">${esc(name)}</h1>`;
+  const change=(Math.abs(t[q])<.05?'No net change':money(t[q])+' net')+' in '+qn(Q[q]);
+  const chart=`<div class="cols big">${columns(t,70,m).map(([h,v,k])=>`<button type="button" data-q="${k}" aria-pressed="${k===q}" aria-label="${qn(Q[k])}: ${money(v)}">${h}</button>`).join('')}</div><div class="ends small"><span>${qn(Q[0])}</span><span>Tap a column</span><span>${qn(Q.at(-1))}</span></div>`;
+  const moves=pair(items,firm?'Bought':'Firms buying',firm?'Sold':'Firms selling',firm?12:99,'No buying this quarter.','No selling this quarter.');
+  const notes=listed(nl)+(apart?`<p class="small">${apart}</p>`:'');
+  const pc=(v,f)=>{const x=v/D.total[q][f][1]*100;return (x<.1?'under 0.1':x.toFixed(1))+'%'};
+  const held=(a,top)=>a.map(r=>`<a class="row" href="#${esc(r.to)}"><span><b>${esc(r.name)}</b><span class="amt">${plain(r.v)}</span></span><span><i><u style="width:${Math.max(1.5,r.v/top*100)}%"></u></i><small>${esc(r.note)}</small></span></a>`).join('');
+  if(firm){
+   const [n,v]=D.total[q][i],L=[...H[q][i]],show=all?L:L.slice(0,15);
+   const tabs=`<div class="seg"><button type="button" data-side="moves" aria-pressed="${side==='moves'}">Bought and sold</button><button type="button" data-side="owns" aria-pressed="${side==='owns'}">What it owns</button></div>`;
+   const lead=`<p class="lead" style="margin-bottom:0">${n?`Owns ${plain(v)} in ${n.toLocaleString('en-US')} ${n===1?'stock':'stocks'}`:'No filing'} at the end of ${qn(Q[q])}</p>`;
+   if(side==='owns')return back+lead+tabs+`<h2>Biggest holdings</h2><p class="small" style="margin:0">Share of its reported stocks, then what it did this quarter.</p>`+held(show.map(([s,v])=>({name:D.stocks[s][0],v,note:pc(v,i)+' · '+did(i,s,q).toLowerCase(),to:'stock-'+D.stocks[s][2]})),L[0]?.[1]||1)+
+    (show.length<L.length?`<button type="button" class="more" data-all>Show all ${L.length}</button>`:'')+(n>L.length&&show.length===L.length?`<p class="small">Only the largest ${L.length} are listed.</p>`:'')+
+    `<p class="small">Filings leave out cash, short positions and most foreign shares, so this isn't the firm's whole portfolio.</p>`+(apart?`<p class="small">${apart}</p>`:'');
+   return back+lead+tabs+`<p class="lead">${change}</p>`+chart+moves+more+notes;
+  }
+  if(kind==='stock'){
+   const O=owners(i,q),v=sum(O.map(o=>o.v));
+   return back+`<p class="lead">${O.length?`Owned by ${O.length} of ${CORE.length} firms, worth ${plain(v)}`:`None of the ${CORE.length} firms owned it`} at the end of ${qn(Q[q])}. ${change.replace(/ in .*/,'')} this quarter.</p>`+chart+moves+listed(nl)+
+    (O.length?`<h2>Who owns it</h2><p class="small" style="margin:0">Value held, and its share of that firm's reported stocks.</p>`+held(O.map(o=>({name:D.firms[o.f].name,v:o.v,note:pc(o.v,o.f)+' of its stocks',to:'firm-'+D.firms[o.f].id})),O[0].v):'');
+  }
+  return back+`<p class="lead">${change}</p>`+chart+stocks+moves+notes;
  }
 };
 let SLUG;
@@ -206,7 +236,10 @@ let depth=0;
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]'),c=e.target.closest('[data-q]');
  if(c){const k=+c.dataset.q;go(k);document.querySelector(`[data-q="${k}"]`)?.focus({preventScroll:true})}
- if(a){if(a.matches('.back')&&depth>0){e.preventDefault();depth-=2;history.back();return}
+ const sd=e.target.closest('[data-side]');
+ if(sd){side=sd.dataset.side;all=false;draw();document.querySelector(`[data-side=${side}]`).focus({preventScroll:true})}
+ if(e.target.closest('[data-all]')){const n=document.querySelectorAll('#view .row').length;all=true;draw();document.querySelectorAll('#view .row')[n]?.focus({preventScroll:true})}
+ if(a){all=false;if(a.matches('.back')&&depth>0){e.preventDefault();depth-=2;history.back();return}
   scrolls[last]=scrollY;if(a.closest('nav'))delete scrolls[a.hash.slice(1)];else if(!a.matches('.back')&&!a.closest('.seg'))delete scrolls[a.hash.slice(1)]}
 });
 addEventListener('hashchange',()=>{depth++;draw(true)});
@@ -242,7 +275,8 @@ async function start(kept){
  }catch{$('view').innerHTML='<h1>The figures did not load</h1><p>Check your connection, then try again.</p><button class="go" type="button" id="again">Try again</button>';$('again').onclick=()=>location.reload();return}
  Q=D.quarters;q=Q.includes(kept?.q)?Q.indexOf(kept.q):Q.length-1;
  const read=t=>t.map(k=>k.map(l=>{const m=new Map();for(let i=0;i<l.length;i+=2)m.set(l[i],l[i+1]);return m}));
- F=read(D.flow);N=read(D.new);CORE=D.firms.map((f,i)=>f.core?i:-1).filter(i=>i>=0);SLUG=new Map(D.stocks.map((s,i)=>[s[2],i]));
+ F=read(D.flow);N=read(D.new);H=read(D.own);
+ W=D.flow.map((k,i)=>k.map((l,f)=>{const m=new Map();D.was[i][f].forEach((w,j)=>m.set(l[2*j],w));return m}));CORE=D.firms.map((f,i)=>f.core?i:-1).filter(i=>i>=0);SLUG=new Map(D.stocks.map((s,i)=>[s[2],i]));
  if(kept?.draft)$('firm-name').value=kept.draft;
  ready();draw();
 }

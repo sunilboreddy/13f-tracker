@@ -16,6 +16,8 @@ Read README.md first.
 - Easy to read on a phone. A web page, no App Store app.
 - It is a long-lived, live page: new quarters and new firms must be easy to add.
 
+- Firm pages switch between "Bought and sold" and "What it owns"; stock pages show who owns the stock; moves are labelled new, added, trimmed or sold out.
+- Not built, offered: most widely held stocks, and options by stock.
 - Layout: money flow as home, opening on stocks with a switch to sectors; firms second; three years by sector third.
 
 ## Data rules
