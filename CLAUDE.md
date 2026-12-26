@@ -3,14 +3,11 @@
 Read README.md first.
 
 ## Status
-- Live page: https://claude.ai/artifact/2YLUHk6gdyzYZhBgbf5ffr (private to the owner). Update this one, never create a second.
-- Real figures to Q3 2026. `README.md` has the commands, the method, and how to update the page and add firms.
-- "Add a firm" saves requests; the scheduled update processes them.
-- The owner wants GitHub to run the whole machinery, with Claude as the agent who makes changes on request: adding a firm, and sorting out filings that `check.py` stops.
-- `.github/workflows/update.yml` does the updates. It has not run on GitHub yet and needs the `SEC_CONTACT` Actions secret, which the owner adds.
-- A Claude scheduled task ("13F money flow quarterly update") also exists but cannot reach the repository. Turn it off once the GitHub job works.
-- Next home for the page: GitHub Pages, as an installable web app (`app/`). `.github/workflows/pages.yml` publishes it, but skips while the repository is private.
-  Making it public and turning Pages on are the owner's steps. "Add a firm" is hidden there; the owner asks Claude instead.
+- Live page: https://sunilboreddy.github.io/13f-tracker/ (GitHub Pages, public, installable web app). This repository is public too: put nothing private in it.
+- Real figures to Q3 2026. `README.md` has the commands and the method.
+- GitHub runs the whole machinery: `.github/workflows/update.yml` checks the SEC on the 20th of each month, rebuilds, checks, saves to main and publishes. First run succeeded on 2026-12-26.
+- Claude is the agent who makes changes on request: adding a firm (find its SEC filer, add it to `firms.json`, run the commands, push), and sorting out filings that `check.py` stops.
+- An older private copy is at https://claude.ai/artifact/2YLUHk6gdyzYZhBgbf5ffr. Nothing updates it any more; the Claude scheduled task is switched off.
 - SwiftUI app: the owner may consider it later, reading the same `app/data.json`.
 - The prototype (https://claude.ai/artifact/S7iUbcTEr8g6wXH4yBzABj) is finished with; it does not need updating.
 

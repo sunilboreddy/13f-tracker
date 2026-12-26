@@ -40,11 +40,9 @@ After a new quarter, read the "possible missed splits" line that `build.py` prin
 - Stock-for-stock mergers and spin-offs are only adjusted where listed in `overrides.json`.
 
 ## Updating the live page
-Run the commands above, commit, then publish `app/data.json` to the live page linked in `CLAUDE.md` (and `app/index.html` only if it changed).
+GitHub does this on the 20th of each month. To do it by hand, run the commands above, commit and push to main: a change in `app/` is published automatically.
 The page works out its quarters and firm counts from the data file, so new quarters and firms need no change to the page.
 
 ## Adding a firm
-Requests made on the page are stored in its database, collection `requests`, as `{name, status, at}`.
-For each one with status `waiting`: find the firm's CIK on SEC EDGAR, add it to `firms.json` (`core` for stock pickers, `systematic` for
-model-driven funds), and update the page. Then set status `added`. If the firm is unclear or files no 13F, set status `problem` and a short `note`,
-which the page shows. A firm with less than three years of filings starts from its second filing.
+Find the firm's CIK on SEC EDGAR, add it to `firms.json` (`core` for stock pickers, `systematic` for model-driven funds), and update the page.
+It must file 13F-HR reports. A firm with less than three years of filings starts from its second filing.
