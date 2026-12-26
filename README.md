@@ -14,7 +14,7 @@ A phone-friendly page showing where money moves in and out across 14 investment 
 Set `SEC_CONTACT` in the cloud environment's settings to a short name and a contact email. The SEC refuses filing downloads without one. Then run `python3 fetch.py`. It downloads the filings; the rest is:
 
 ```
-python3 fetch.py && python3 companies.py && python3 build.py && python3 page.py
+python3 fetch.py && python3 companies.py && python3 build.py && python3 check.py && python3 page.py
 ```
 
 After a new quarter, read the "possible missed splits" line that `build.py` prints, and add any real split to `overrides.json`.

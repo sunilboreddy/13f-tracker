@@ -1,0 +1,38 @@
+# Checks the SEC for new 13F filings, rebuilds the figures, and saves them to main.
+# Monthly rather than quarterly: it catches late and amended filings, and GitHub pauses schedules in public repositories left idle for 60 days.
+name: Update filings
+on:
+  schedule:
+    - cron: "24 10 20 * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Download filings from the SEC
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        run: |
+          python fetch.py
+          python companies.py
+      - name: Rebuild the figures
+        run: python build.py
+      - name: Check them
+        run: python check.py
+      - name: Save them
+        run: |
+          python page.py
+          date -u +%F > data/last-checked.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Check for new filings, $(date -u +%F)"
+          git push

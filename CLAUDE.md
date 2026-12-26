@@ -6,7 +6,10 @@ Read README.md first.
 - Live page: https://claude.ai/artifact/2YLUHk6gdyzYZhBgbf5ffr (private to the owner). Update this one, never create a second.
 - Real figures to Q3 2026. `README.md` has the commands, the method, and how to update the page and add firms.
 - "Add a firm" saves requests; the scheduled update processes them.
-- Scheduled task "13F money flow quarterly update" runs on 20 February, May, August and November, 10:24 London time. No run has completed yet.
+- The owner wants GitHub to run the whole machinery, with Claude as the agent who makes changes on request: adding a firm, and sorting out filings that `check.py` stops.
+- `.github/workflows/update.yml` does the updates. It has not run on GitHub yet and needs the `SEC_CONTACT` Actions secret, which the owner adds.
+- A Claude scheduled task ("13F money flow quarterly update") also exists but cannot reach the repository. Turn it off once the GitHub job works.
+- Undecided: hosting the page on GitHub Pages, which on a free plan means making the repository public. Until then the job does not update the live page.
 - The prototype (https://claude.ai/artifact/S7iUbcTEr8g6wXH4yBzABj) is finished with; it does not need updating.
 
 ## Agreed with the owner
