@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>13F money flow</title>
 <meta name="claude:search" content="Shows where large investment firms are moving money, from their quarterly SEC 13F filings. Step through quarters, switch between stocks and sectors, open any stock, sector or firm, and see three years of buying and selling by sector. White page with blue bars for buying and orange bars for selling. A hedge fund holdings or superinvestor tracker.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1318" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="13F">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0f1318);--ink:light-dark(#12161c,#eef1f5);--mute:light-dark(#59626e,#a3adb9);--rule:light-dark(#e3e6ea,#2a313a);--hit:light-dark(#e8ebef,#232a33);--in:light-dark(#0b4fd6,#7ba6ff);--out:light-dark(#c2410c,#ff9560);--in2:light-dark(#072a72,#d3e1ff);--out2:light-dark(#5f1e04,#ffd9c4)}
@@ -100,6 +106,9 @@ const plain=v=>{const a=Math.abs(v);return a>=999.5?'$'+(a/1000).toFixed(1)+'B':
 const money=v=>Math.abs(v)<.05?'$0':(v<0?'\u2212':'+')+plain(v);
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const qn=q=>'Q'+Math.ceil(+q.slice(5,7)/3)+' '+q.slice(0,4);
+// Requests to add a firm need Claude's database, so that screen shows only there. On its own site the page is installable instead.
+const IN_CLAUDE=!!window.claude;
+if(!IN_CLAUDE&&'serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 let D,Q,F,N,CORE,q=0,reqs=[],scrolls={},last='';
 
 // ---- figures
@@ -138,7 +147,7 @@ const SCREENS={
   return `<h1 tabindex="-1">Firms</h1>`+pair(c,'Net buyers','Net sellers',99,'No firm was a net buyer.','No firm was a net seller.')+
    (flat.length?`<h2>No net change</h2>${list(flat,1,'mute')}`:'')+
    (s.length?`<h2>Systematic funds</h2><p class="small" style="margin:0">Kept out of the totals because they trade many small positions.</p>${list(s,Math.max(1,...s.map(x=>Math.abs(x.v))),'mute')}`:'')+
-   `<a class="go" href="#add">Add a firm</a>`;
+   (IN_CLAUDE?`<a class="go" href="#add">Add a firm</a>`:'');
  },
  years(){
   const T=D.sectors.map((n,s)=>Q.map((_,k)=>sum(CORE.map(f=>{let t=0;F[k][f].forEach((v,i)=>{if(D.stocks[i][1]===s)t+=v});return t}))));
@@ -172,7 +181,7 @@ function draw(focus){
  let html,tab='flow',view='view';
  const at=kind==='stock'?SLUG.get(key)??-1:kind==='firm'?D.firms.findIndex(f=>f.id===key):kind==='sector'?D.sectors.findIndex(s=>slug(s)===key):-1;
  if(h==='find'){view='find';found()}
- else if(h==='add'){view='add';tab='firms'}
+ else if(h==='add'&&IN_CLAUDE){view='add';tab='firms'}
  else if(at>=0){html=SCREENS.detail(kind,at);tab=kind==='firm'?'firms':last==='years'&&kind==='sector'?'years':document.querySelector('nav [aria-current]')?.hash.slice(1)||'flow'}
  else if(h==='firms'||h==='years'){html=SCREENS[h]();tab=h}
  else html=SCREENS.flow(h==='sectors');

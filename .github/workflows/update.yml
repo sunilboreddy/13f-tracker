@@ -36,3 +36,11 @@ jobs:
           git add -A
           git commit -m "Check for new filings, $(date -u +%F)"
           git push
+  # Commits made by a workflow do not start other workflows, so publish from here.
+  publish:
+    needs: update
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
